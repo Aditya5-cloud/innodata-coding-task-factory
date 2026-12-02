@@ -65,7 +65,7 @@ Check every item before uploading before **6 December 2026, 11:59 PM IST**:
 - [x] **Harbor `0.25.0` Directory & Schema Compliance:** Every package in `outputs/tasks/<slug>/` contains `instruction.md`, `solution/` (`solution.patch`, `solve.sh`), `tests/` (`fail_to_pass.json`, `pass_to_pass.json`, `grade.py`, `test.sh`, `test_feature_*.py`), `environment/Dockerfile`, and `task.toml` with 40-char `base_commit`; `harbor lint` exits `0` on all 5.
 - [x] **Docker Validation Matrix Passed (`nop = 0.0`, `oracle = 1.0`):** Recorded across all 5 tasks in `outputs/harbor_validation_report.json`.
 - [x] **Mutation Testing Passed (`>= 80%`):** 4 tasks at `88%` (`0.875`), 1 task at `100%` (`1.0`).
-- [x] **Deliverable Docs Complete:** [README.md](file:///e:/innodata-hackthon/README.md), [TECHNICAL_EXPLANATION.md](file:///e:/innodata-hackthon/docs/TECHNICAL_EXPLANATION.md), [VALIDATION_EVIDENCE.md](file:///e:/innodata-hackthon/docs/VALIDATION_EVIDENCE.md), and this checklist/demo script.
+- [x] **Deliverable Docs Complete:** [README.md](../README.md), [TECHNICAL_EXPLANATION.md](TECHNICAL_EXPLANATION.md), [VALIDATION_EVIDENCE.md](VALIDATION_EVIDENCE.md), and this checklist/demo script.
 - [ ] **GitHub & Security Check (Participant Action):**
   - Confirm `.env` and `workspaces/` are **never** committed (`git status` shows no `.env`).
   - Push clean repository to GitHub (including `src/`, `tests/`, `docs/`, `outputs/`, `README.md`, `.env.example`, `.gitignore`, `pyproject.toml`).
