@@ -1,0 +1,45 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "innodata-click/custom-regex-param-type"
+version = "0.1.0"
+description = "Add RegExPattern ParamType for regular expression matching and named capture group extraction"
+keywords = [ "python", "cli", "click",]
+[[task.authors]]
+name = "Innodata Track1 TaskFactory"
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+release_tag = "8.5.1"
+license = "BSD-3-Clause"
+axis = "parameter_parsing_types"
+difficulty = "medium"
+harbor_spec_version = "0.25.0"
+
+[metadata.harbor.lint]
+ignore = [ "shared-verifier",]
+
+[verifier]
+timeout_sec = 300.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

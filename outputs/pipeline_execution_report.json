@@ -1,0 +1,222 @@
+{
+  "repo": "pallets/click",
+  "release_tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "model_used": "gemini/gemini-3.5-flash-lite",
+  "packaged_task_dirs": [
+    "E:\\innodata-hackthon\\outputs\\tasks\\custom-regex-param-type",
+    "E:\\innodata-hackthon\\outputs\\tasks\\command-group-middleware-pipeline",
+    "E:\\innodata-hackthon\\outputs\\tasks\\context-parameter-source-alias-mapper",
+    "E:\\innodata-hackthon\\outputs\\tasks\\structured-json-diagnostics-error",
+    "E:\\innodata-hackthon\\outputs\\tasks\\tabular-grid-help-formatter"
+  ],
+  "quality_report": {
+    "task_count": 5,
+    "distinct_axes_count": 5,
+    "max_instruction_cosine": 0.1343,
+    "max_patch_code_cosine": 0.0325,
+    "min_mutation_score": 0.875,
+    "task_metrics": [
+      {
+        "slug": "custom-regex-param-type",
+        "axis": "parameter_parsing_types",
+        "title": "Add RegExPattern ParamType for regular expression matching and named capture group extraction",
+        "instruction_chars": 2719,
+        "instruction_lint_passed": true,
+        "touched_files": [
+          "src/click/types.py"
+        ],
+        "added_code_lines": 50,
+        "ast_constructs": [
+          "ClassDef:RegExPattern",
+          "FunctionDef:__init__",
+          "FunctionDef:__repr__",
+          "FunctionDef:convert"
+        ],
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "fail_to_pass_count": 7,
+        "pass_to_pass_count": 200,
+        "mutation_score": 0.875,
+        "passed_quality_gate": true,
+        "quality_issues": []
+      },
+      {
+        "slug": "command-group-middleware-pipeline",
+        "axis": "command_dispatch_lifecycle",
+        "title": "Add middleware interception hooks to Group command dispatch and invocation lifecycle",
+        "instruction_chars": 2648,
+        "instruction_lint_passed": true,
+        "touched_files": [
+          "src/click/core.py"
+        ],
+        "added_code_lines": 75,
+        "ast_constructs": [],
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "fail_to_pass_count": 5,
+        "pass_to_pass_count": 115,
+        "mutation_score": 1.0,
+        "passed_quality_gate": true,
+        "quality_issues": []
+      },
+      {
+        "slug": "context-parameter-source-alias-mapper",
+        "axis": "context_env_resolution",
+        "title": "Add custom parameter source mapping and alias fallback rules to Context resolution",
+        "instruction_chars": 3175,
+        "instruction_lint_passed": true,
+        "touched_files": [
+          "src/click/core.py"
+        ],
+        "added_code_lines": 30,
+        "ast_constructs": [],
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "fail_to_pass_count": 4,
+        "pass_to_pass_count": 72,
+        "mutation_score": 0.875,
+        "passed_quality_gate": true,
+        "quality_issues": []
+      },
+      {
+        "slug": "structured-json-diagnostics-error",
+        "axis": "diagnostics_error_recovery",
+        "title": "Add structured JSON formatting and machine-readable error payload generation to ClickException and UsageError",
+        "instruction_chars": 3178,
+        "instruction_lint_passed": true,
+        "touched_files": [
+          "src/click/exceptions.py"
+        ],
+        "added_code_lines": 37,
+        "ast_constructs": [
+          "FunctionDef:to_dict"
+        ],
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "fail_to_pass_count": 6,
+        "pass_to_pass_count": 200,
+        "mutation_score": 0.875,
+        "passed_quality_gate": true,
+        "quality_issues": []
+      },
+      {
+        "slug": "tabular-grid-help-formatter",
+        "axis": "output_formatting_testing",
+        "title": "Add custom grid and boxed table layout formatting capabilities to HelpFormatter",
+        "instruction_chars": 2841,
+        "instruction_lint_passed": true,
+        "touched_files": [
+          "src/click/formatting.py"
+        ],
+        "added_code_lines": 103,
+        "ast_constructs": [
+          "FunctionDef:write_grid"
+        ],
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "fail_to_pass_count": 8,
+        "pass_to_pass_count": 38,
+        "mutation_score": 0.875,
+        "passed_quality_gate": true,
+        "quality_issues": []
+      }
+    ],
+    "pairwise_variation": [
+      {
+        "task_a": "custom-regex-param-type",
+        "task_b": "command-group-middleware-pipeline",
+        "instruction_cosine": 0.0487,
+        "patch_code_cosine": 0.0135,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "custom-regex-param-type",
+        "task_b": "context-parameter-source-alias-mapper",
+        "instruction_cosine": 0.049,
+        "patch_code_cosine": 0.0006,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "custom-regex-param-type",
+        "task_b": "structured-json-diagnostics-error",
+        "instruction_cosine": 0.0839,
+        "patch_code_cosine": 0.0021,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "custom-regex-param-type",
+        "task_b": "tabular-grid-help-formatter",
+        "instruction_cosine": 0.0423,
+        "patch_code_cosine": 0.0016,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "command-group-middleware-pipeline",
+        "task_b": "context-parameter-source-alias-mapper",
+        "instruction_cosine": 0.0479,
+        "patch_code_cosine": 0.0118,
+        "touched_file_jaccard": 1.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "command-group-middleware-pipeline",
+        "task_b": "structured-json-diagnostics-error",
+        "instruction_cosine": 0.0582,
+        "patch_code_cosine": 0.0325,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "command-group-middleware-pipeline",
+        "task_b": "tabular-grid-help-formatter",
+        "instruction_cosine": 0.0338,
+        "patch_code_cosine": 0.009,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "context-parameter-source-alias-mapper",
+        "task_b": "structured-json-diagnostics-error",
+        "instruction_cosine": 0.1343,
+        "patch_code_cosine": 0.0083,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "context-parameter-source-alias-mapper",
+        "task_b": "tabular-grid-help-formatter",
+        "instruction_cosine": 0.0419,
+        "patch_code_cosine": 0.0039,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      },
+      {
+        "task_a": "structured-json-diagnostics-error",
+        "task_b": "tabular-grid-help-formatter",
+        "instruction_cosine": 0.0487,
+        "patch_code_cosine": 0.0,
+        "touched_file_jaccard": 0.0,
+        "ast_construct_overlap": [],
+        "variation_verdict": "DISTINCT"
+      }
+    ],
+    "passes_overall_gate": true,
+    "issues": []
+  },
+  "harbor_validations": [],
+  "passed_end_to_end": true
+}

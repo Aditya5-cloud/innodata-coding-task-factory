@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_context_parameter_source_alias_mapper.py::test_context_parameter_aliases_resolution",
+  "tests/test_feature_context_parameter_source_alias_mapper.py::test_parameter_source_fallbacks_ordering",
+  "tests/test_feature_context_parameter_source_alias_mapper.py::test_conflict_resolution_explicit_sources",
+  "tests/test_feature_context_parameter_source_alias_mapper.py::test_nested_context_alias_inheritance_and_override"
+]

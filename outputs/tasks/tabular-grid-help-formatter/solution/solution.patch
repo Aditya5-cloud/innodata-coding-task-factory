@@ -1,0 +1,126 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..021e861 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -270,6 +270,121 @@ class HelpFormatter:
+             else:
+                 self.write("\n")
+ 
++    def write_grid(
++        self,
++        rows: cabc.Iterable[tuple[str, ...]],
++        headers: cabc.Sequence[str] | None = None,
++        border: bool = True,
++        col_spacing: int = 2,
++    ) -> None:
++        """Renders a structured grid table with optional headers, customizable
++        borders, and automatic column alignment into the formatter buffer.
++
++        :param rows: an iterable of tuples of strings representing table rows.
++        :param headers: an optional sequence of strings for table headers.
++        :param border: whether to draw standard box-drawing borders around cells.
++        :param col_spacing: number of spaces between columns when border is False.
++        """
++        rows_list = [tuple(str(c) for c in r) for r in rows]
++        all_data = list(rows_list)
++        if headers is not None:
++            headers_tuple = tuple(str(h) for h in headers)
++            all_data.insert(0, headers_tuple)
++
++        if not all_data:
++            return
++
++        col_count = max(len(r) for r in all_data)
++        normalized_rows = [r + ("",) * (col_count - len(r)) for r in all_data]
++
++        # Compute max width per column
++        col_widths = [0] * col_count
++        for r in normalized_rows:
++            for idx, cell in enumerate(r):
++                # A cell might contain newlines; check line lengths
++                for line in cell.splitlines() or [""]:
++                    col_widths[idx] = max(col_widths[idx], term_len(line))
++
++        if headers is not None:
++            for idx, h in enumerate(headers_tuple):
++                for line in h.splitlines() or [""]:
++                    col_widths[idx] = max(col_widths[idx], term_len(line))
++
++        indent = " " * self.current_indent
++
++        if border:
++            # Construct separator line, e.g. +---+---+
++            sep_parts = ["-" * (w + 2) for w in col_widths]
++            sep_line = indent + "+" + "+".join(sep_parts) + "+"
++
++            self.write(sep_line + "\n")
++
++            has_headers = headers is not None
++            start_idx = 0
++            if has_headers:
++                header_row = normalized_rows[0]
++                start_idx = 1
++                # Wrap header cells into lines
++                header_wrapped_lines = [
++h.splitlines() if h else [""] for h in header_row
++                ]
++                max_h_lines = max(len(lines) for lines in header_wrapped_lines)
++                for l_idx in range(max_h_lines):
++                    line_out = [indent + "|"]
++                    for c_idx, lines in enumerate(header_wrapped_lines):
++                        cell_text = lines[l_idx] if l_idx < len(lines) else ""
++                        padded = f" {cell_text}{' ' * (col_widths[c_idx] - term_len(cell_text))} |"
++                        line_out.append(padded)
++                    self.write("".join(line_out) + "\n")
++                self.write(sep_line + "\n")
++
++            for r in normalized_rows[start_idx:]:
++                row_wrapped_lines = [
++c.splitlines() if c else [""] for c in r
++                ]
++                max_r_lines = max(len(lines) for lines in row_wrapped_lines)
++                for l_idx in range(max_r_lines):
++                    line_out = [indent + "|"]
++                    for c_idx, lines in enumerate(row_wrapped_lines):
++                        cell_text = lines[l_idx] if l_idx < len(lines) else ""
++                        padded = f" {cell_text}{' ' * (col_widths[c_idx] - term_len(cell_text))} |"
++                        line_out.append(padded)
++                    self.write("".join(line_out) + "\n")
++                self.write(sep_line + "\n")
++        else:
++            has_headers = headers is not None
++            start_idx = 0
++            if has_headers:
++                header_row = normalized_rows[0]
++                start_idx = 1
++                header_wrapped_lines = [
++h.splitlines() if h else [""] for h in header_row
++                ]
++                max_h_lines = max(len(lines) for lines in header_wrapped_lines)
++                for l_idx in range(max_h_lines):
++                    cols_out = []
++                    for c_idx, lines in enumerate(header_wrapped_lines):
++                        cell_text = lines[l_idx] if l_idx < len(lines) else ""
++                        # pad with spaces up to col_width
++                        padded = cell_text + " " * (col_widths[c_idx] - term_len(cell_text))
++                        cols_out.append(padded)
++                    separator = " " * col_spacing
++                    self.write(indent + separator.join(cols_out) + "\n")
++
++            for r in normalized_rows[start_idx:]:
++                row_wrapped_lines = [
++c.splitlines() if c else [""] for c in r
++                ]
++                max_r_lines = max(len(lines) for lines in row_wrapped_lines)
++                for l_idx in range(max_r_lines):
++                    cols_out = []
++                    for c_idx, lines in enumerate(row_wrapped_lines):
++                        cell_text = lines[l_idx] if l_idx < len(lines) else ""
++                        padded = cell_text + " " * (col_widths[c_idx] - term_len(cell_text))
++                        cols_out.append(padded)
++                    separator = " " * col_spacing
++                    self.write(indent + separator.join(cols_out) + "\n")
++
+     @contextmanager
+     def section(self, name: str) -> cabc.Generator[None]:
+         """Helpful context manager that writes a paragraph, a heading,

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskfactory"
+version = "0.1.0"
+description = "Contract-first Track 1 Coding Task Factory generating validated Harbor 0.25.x tasks for pallets/click"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "harbor==0.25.*",
+    "tomli-w>=1.0",
+    "scikit-learn>=1.5",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[project.scripts]
+taskfactory = "taskfactory.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

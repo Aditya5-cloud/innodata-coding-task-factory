@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_structured_json_diagnostics_error.py::test_click_exception_to_dict",
+  "tests/test_feature_structured_json_diagnostics_error.py::test_usage_error_to_dict_with_context",
+  "tests/test_feature_structured_json_diagnostics_error.py::test_usage_error_to_dict_without_context",
+  "tests/test_feature_structured_json_diagnostics_error.py::test_bad_parameter_to_dict",
+  "tests/test_feature_structured_json_diagnostics_error.py::test_bad_parameter_to_dict_no_param_hint",
+  "tests/test_feature_structured_json_diagnostics_error.py::test_nested_or_chained_exceptions"
+]

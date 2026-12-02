@@ -1,0 +1,7 @@
+[
+  "tests/test_feature_command_group_middleware_pipeline.py::test_group_init_with_middlewares",
+  "tests/test_feature_command_group_middleware_pipeline.py::test_group_middleware_decorator_variants",
+  "tests/test_feature_command_group_middleware_pipeline.py::test_middleware_inspects_context_and_modifies_state",
+  "tests/test_feature_command_group_middleware_pipeline.py::test_middleware_raises_exception_bypasses_subcommand",
+  "tests/test_feature_command_group_middleware_pipeline.py::test_middleware_catch_and_modify_exception"
+]

@@ -1,0 +1,70 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..03b8280 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -340,6 +340,8 @@ class Context:
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    _parameter_aliases: cabc.Mapping[str, str | list[str]] | None
++    _parameter_source_fallbacks: cabc.Mapping[str, list[ParameterSource]] | None
+     _exit_stack: ExitStack
+ 
+     def __init__(
+@@ -360,6 +362,8 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        parameter_aliases: cabc.Mapping[str, str | list[str]] | None = None,
++        parameter_source_fallbacks: cabc.Mapping[str, list[ParameterSource]] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +511,16 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if parameter_aliases is None and parent is not None:
++            parameter_aliases = getattr(parent, "_parameter_aliases", None)
++
++        self._parameter_aliases = parameter_aliases
++
++        if parameter_source_fallbacks is None and parent is not None:
++            parameter_source_fallbacks = getattr(parent, "_parameter_source_fallbacks", None)
++
++        self._parameter_source_fallbacks = parameter_source_fallbacks
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -954,7 +968,29 @@ class Context:
+             Returns ``None`` if the parameter was not provided from any
+             source.
+         """
+-        return self._parameter_source.get(name)
++        source = self._parameter_source.get(name)
++        if source is not None:
++            return source
++
++        if self._parameter_aliases is not None:
++            aliases = self._parameter_aliases.get(name)
++            if isinstance(aliases, str):
++                aliases = [aliases]
++            if aliases:
++                for alias in aliases:
++                    s = self._parameter_source.get(alias)
++                    if s is not None:
++                        return s
++
++        if self._parameter_source_fallbacks is not None:
++            fallbacks = self._parameter_source_fallbacks.get(name)
++            if fallbacks:
++                for fb_source in fallbacks:
++                    for stored_name, stored_source in self._parameter_source.items():
++                        if stored_source == fb_source:
++                            return stored_source
++
++        return None
+ 
+ 
+ class Command:

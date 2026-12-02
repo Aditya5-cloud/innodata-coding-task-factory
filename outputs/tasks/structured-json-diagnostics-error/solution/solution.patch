@@ -1,0 +1,65 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..c4754d3 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -54,6 +54,23 @@ class ClickException(Exception):
+     def __str__(self) -> str:
+         return self.message
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        res: dict[str, t.Any] = {
++            "error": self.__class__.__name__,
++            "message": self.format_message(),
++            "exit_code": self.exit_code,
++        }
++        cause = self.__cause__ or self.__context__
++        if cause is not None:
++            if hasattr(cause, "to_dict") and callable(cause.to_dict):
++                res["cause"] = cause.to_dict()
++            else:
++                res["cause"] = {
++                    "error": cause.__class__.__name__,
++                    "message": str(cause),
++                }
++        return res
++
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
+         if file is None:
+             file = get_text_stderr()
+@@ -84,6 +101,16 @@ class UsageError(ClickException):
+         self.ctx = ctx
+         self.cmd = self.ctx.command if self.ctx else None
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        res = super().to_dict()
++        if self.ctx is not None:
++            res["command_path"] = self.ctx.command_path
++            try:
++                res["usage"] = self.ctx.get_usage().strip()
++            except Exception:
++                pass
++        return res
++
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
+         if file is None:
+             file = get_text_stderr()
+@@ -143,6 +170,19 @@ class BadParameter(UsageError):
+         self.param = param
+         self.param_hint = param_hint
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        res = super().to_dict()
++        hint = None
++        if self.param_hint is not None:
++            hint = _join_param_hints(self.param_hint)
++        elif self.param is not None:
++            hint = _join_param_hints(self.param.get_error_hint(self.ctx))
++        elif getattr(self, "name", None) is not None:
++            hint = self.name
++        if hint is not None:
++            res["parameter"] = hint
++        return res
++
+     def format_message(self) -> str:
+         if self.param_hint is not None:
+             param_hint = self.param_hint

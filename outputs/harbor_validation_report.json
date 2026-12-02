@@ -1,0 +1,437 @@
+[
+  {
+    "slug": "command-group-middleware-pipeline",
+    "task_dir": "E:\\innodata-hackthon\\outputs\\tasks\\command-group-middleware-pipeline",
+    "nop": {
+      "slug": "command-group-middleware-pipeline",
+      "agent": "nop",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\command-group-middleware-pipeline",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "command-group-middleware-pipeline-nop",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\command-group-middleware-pipeline-nop",
+      "grading_summary": {
+        "reward": 0.0,
+        "feature": {
+          "passed": 0,
+          "failed_or_error": 5,
+          "total": 5,
+          "rc": 1
+        },
+        "regression": {
+          "passed": 80,
+          "failed_or_error": 0,
+          "total": 80,
+          "rc": 0
+        },
+        "feature_tail": "     ^^^^^^^^^^^^^^\nE   AttributeError: 'Group' object has no attribute 'middleware'\n_____________ test_middleware_raises_exception_bypasses_subcommand _____________\ntests/test_feature_command_group_middleware_pipeline.py:111: in test_middleware_raises_exception_bypasses_subcommand\n    @cli.middleware\n     ^^^^^^^^^^^^^^\nE   AttributeError: 'Group' object has no attribute 'middleware'\n__________________ test_middleware_catch_and_modify_exception __________________\ntests/test_feature_command_group_middleware_pipeline.py:132: in test_middleware_catch_and_modify_exception\n    @cli.middleware\n     ^^^^^^^^^^^^^^\nE   AttributeError: 'Group' object has no attribute 'middleware'\n=========================== short test summary info ============================\nFAILED tests/test_feature_command_group_middleware_pipeline.py::test_group_init_with_middlewares\nFAILED tests/test_feature_command_group_middleware_pipeline.py::test_group_middleware_decorator_variants\nFAILED tests/test_feature_command_group_middleware_pipeline.py::test_middleware_inspects_context_and_modifies_state\nFAILED tests/test_feature_command_group_middleware_pipeline.py::test_middleware_raises_exception_bypasses_subcommand\nFAILED tests/test_feature_command_group_middleware_pipeline.py::test_middleware_catch_and_modify_exception\n5 failed in 0.17s\n",
+        "regression_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 0.29s\n"
+      },
+      "output_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:19 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 19s\nResults written to \nE:\\innodata-hackthon\\jobs\\command-group-middleware-pipeline-nop\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\command-group-middleware-pipeline-nop`\n"
+    },
+    "oracle": {
+      "slug": "command-group-middleware-pipeline",
+      "agent": "oracle",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\command-group-middleware-pipeline",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "command-group-middleware-pipeline-oracle",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\command-group-middleware-pipeline-oracle",
+      "grading_summary": {
+        "reward": 1.0,
+        "feature": {
+          "passed": 5,
+          "failed_or_error": 0,
+          "total": 5,
+          "rc": 0
+        },
+        "regression": {
+          "passed": 80,
+          "failed_or_error": 0,
+          "total": 80,
+          "rc": 0
+        },
+        "feature_tail": ".....                                                                    [100%]\n5 passed in 0.06s\n",
+        "regression_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 0.27s\n"
+      },
+      "output_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:19 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 19s\nResults written to \nE:\\innodata-hackthon\\jobs\\command-group-middleware-pipeline-oracle\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\command-group-middleware-pipeline-oracle`\n"
+    },
+    "passed_matrix": true
+  },
+  {
+    "slug": "context-parameter-source-alias-mapper",
+    "task_dir": "E:\\innodata-hackthon\\outputs\\tasks\\context-parameter-source-alias-mapper",
+    "nop": {
+      "slug": "context-parameter-source-alias-mapper",
+      "agent": "nop",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\context-parameter-source-alias-mapper",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "context-parameter-source-alias-mapper-nop",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\context-parameter-source-alias-mapper-nop",
+      "grading_summary": {
+        "reward": 0.0,
+        "feature": {
+          "passed": 0,
+          "failed_or_error": 4,
+          "total": 4,
+          "rc": 1
+        },
+        "regression": {
+          "passed": 72,
+          "failed_or_error": 0,
+          "total": 72,
+          "rc": 0
+        },
+        "feature_tail": "    ctx_custom = Context(cli, parameter_source_fallbacks={'target_param': [ParameterSource.DEFAULT]})\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Context.__init__() got an unexpected keyword argument 'parameter_source_fallbacks'\n__________________ test_conflict_resolution_explicit_sources ___________________\ntests/test_feature_context_parameter_source_alias_mapper.py:53: in test_conflict_resolution_explicit_sources\n    ctx = Context(cli, parameter_aliases={'param': 'alt_param'})\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Context.__init__() got an unexpected keyword argument 'parameter_aliases'\n______________ test_nested_context_alias_inheritance_and_override ______________\ntests/test_feature_context_parameter_source_alias_mapper.py:60: in test_nested_context_alias_inheritance_and_override\n    parent_ctx = Context(click.Command('parent'), parameter_aliases={'x': 'parent_alias'})\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Context.__init__() got an unexpected keyword argument 'parameter_aliases'\n=========================== short test summary info ============================\nFAILED tests/test_feature_context_parameter_source_alias_mapper.py::test_context_parameter_aliases_resolution\nFAILED tests/test_feature_context_parameter_source_alias_mapper.py::test_parameter_source_fallbacks_ordering\nFAILED tests/test_feature_context_parameter_source_alias_mapper.py::test_conflict_resolution_explicit_sources\nFAILED tests/test_feature_context_parameter_source_alias_mapper.py::test_nested_context_alias_inheritance_and_override\n4 failed in 0.08s\n",
+        "regression_tail": "........................................................................ [100%]\n72 passed in 0.34s\n"
+      },
+      "output_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:19 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 19s\nResults written to \nE:\\innodata-hackthon\\jobs\\context-parameter-source-alias-mapper-nop\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\context-parameter-source-alias-mapper-nop`\n"
+    },
+    "oracle": {
+      "slug": "context-parameter-source-alias-mapper",
+      "agent": "oracle",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\context-parameter-source-alias-mapper",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "context-parameter-source-alias-mapper-oracle",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\context-parameter-source-alias-mapper-oracle",
+      "grading_summary": {
+        "reward": 1.0,
+        "feature": {
+          "passed": 4,
+          "failed_or_error": 0,
+          "total": 4,
+          "rc": 0
+        },
+        "regression": {
+          "passed": 72,
+          "failed_or_error": 0,
+          "total": 72,
+          "rc": 0
+        },
+        "feature_tail": "....                                                                     [100%]\n4 passed in 0.03s\n",
+        "regression_tail": "........................................................................ [100%]\n72 passed in 0.28s\n"
+      },
+      "output_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:18 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 18s\nResults written to \nE:\\innodata-hackthon\\jobs\\context-parameter-source-alias-mapper-oracle\\result.j\nson\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\context-parameter-source-alias-mapper-oracle`\n"
+    },
+    "passed_matrix": true
+  },
+  {
+    "slug": "custom-regex-param-type",
+    "task_dir": "E:\\innodata-hackthon\\outputs\\tasks\\custom-regex-param-type",
+    "nop": {
+      "slug": "custom-regex-param-type",
+      "agent": "nop",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\custom-regex-param-type",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "custom-regex-param-type-nop",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\custom-regex-param-type-nop",
+      "grading_summary": {
+        "reward": 0.0,
+        "feature": {
+          "passed": 0,
+          "failed_or_error": 1,
+          "total": 1,
+          "rc": 4
+        },
+        "regression": {
+          "passed": 80,
+          "failed_or_error": 0,
+          "total": 80,
+          "rc": 0
+        },
+        "feature_tail": "    from click.types import RegExPattern\nE   ImportError: cannot import name 'RegExPattern' from 'click.types' (/app/src/click/types.py)\n=========================== short test summary info ============================\nERROR tests/test_feature_custom_regex_param_type.py\n1 error in 0.07s\n\nERROR: found no collectors for /app/tests/test_feature_custom_regex_param_type.py::test_regex_pattern_init_invalid\n\nERROR: found no collectors for /app/tests/test_feature_custom_regex_param_type.py::test_regex_pattern_match_string_success\n\nERROR: found no collectors for /app/tests/test_feature_custom_regex_param_type.py::test_regex_pattern_match_failure\n\nERROR: found no collectors for /app/tests/test_feature_custom_regex_param_type.py::test_regex_pattern_group_dict_extraction\n\nERROR: found no collectors for /app/tests/test_feature_custom_regex_param_type.py::test_regex_pattern_group_dict_no_named_groups\n\nERROR: found no collectors for /app/tests/test_feature_custom_regex_param_type.py::test_regex_pattern_precompiled_pattern\n\nERROR: found no collectors for /app/tests/test_feature_custom_regex_param_type.py::test_regex_pattern_cli_integration\n",
+        "regression_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 0.65s\n"
+      },
+      "output_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:18 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 18s\nResults written to \nE:\\innodata-hackthon\\jobs\\custom-regex-param-type-nop\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\custom-regex-param-type-nop`\n"
+    },
+    "oracle": {
+      "slug": "custom-regex-param-type",
+      "agent": "oracle",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\custom-regex-param-type",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "custom-regex-param-type-oracle",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\custom-regex-param-type-oracle",
+      "grading_summary": {
+        "reward": 1.0,
+        "feature": {
+          "passed": 7,
+          "failed_or_error": 0,
+          "total": 7,
+          "rc": 0
+        },
+        "regression": {
+          "passed": 80,
+          "failed_or_error": 0,
+          "total": 80,
+          "rc": 0
+        },
+        "feature_tail": ".......                                                                  [100%]\n7 passed in 0.06s\n",
+        "regression_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 0.57s\n"
+      },
+      "output_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:19 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 19s\nResults written to \nE:\\innodata-hackthon\\jobs\\custom-regex-param-type-oracle\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\custom-regex-param-type-oracle`\n"
+    },
+    "passed_matrix": true
+  },
+  {
+    "slug": "structured-json-diagnostics-error",
+    "task_dir": "E:\\innodata-hackthon\\outputs\\tasks\\structured-json-diagnostics-error",
+    "nop": {
+      "slug": "structured-json-diagnostics-error",
+      "agent": "nop",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\structured-json-diagnostics-error",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "structured-json-diagnostics-error-nop",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\structured-json-diagnostics-error-nop",
+      "grading_summary": {
+        "reward": 0.0,
+        "feature": {
+          "passed": 0,
+          "failed_or_error": 6,
+          "total": 6,
+          "rc": 1
+        },
+        "regression": {
+          "passed": 79,
+          "failed_or_error": 0,
+          "total": 80,
+          "rc": 0
+        },
+        "feature_tail": "\nThe above exception was the direct cause of the following exception:\ntests/test_feature_structured_json_diagnostics_error.py:71: in test_nested_or_chained_exceptions\n    raise ClickException('outer click exception') from e\nE   click.exceptions.ClickException: outer click exception\n\nDuring handling of the above exception, another exception occurred:\ntests/test_feature_structured_json_diagnostics_error.py:73: in test_nested_or_chained_exceptions\n    d = outer.to_dict()\n        ^^^^^^^^^^^^^\nE   AttributeError: 'ClickException' object has no attribute 'to_dict'\n=========================== short test summary info ============================\nFAILED tests/test_feature_structured_json_diagnostics_error.py::test_click_exception_to_dict\nFAILED tests/test_feature_structured_json_diagnostics_error.py::test_usage_error_to_dict_with_context\nFAILED tests/test_feature_structured_json_diagnostics_error.py::test_usage_error_to_dict_without_context\nFAILED tests/test_feature_structured_json_diagnostics_error.py::test_bad_parameter_to_dict\nFAILED tests/test_feature_structured_json_diagnostics_error.py::test_bad_parameter_to_dict_no_param_hint\nFAILED tests/test_feature_structured_json_diagnostics_error.py::test_nested_or_chained_exceptions\n6 failed in 0.09s\n",
+        "regression_tail": "...............................s........................................ [ 90%]\n........                                                                 [100%]\n79 passed, 1 skipped in 0.75s\n"
+      },
+      "output_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:17 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 17s\nResults written to \nE:\\innodata-hackthon\\jobs\\structured-json-diagnostics-error-nop\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\structured-json-diagnostics-error-nop`\n"
+    },
+    "oracle": {
+      "slug": "structured-json-diagnostics-error",
+      "agent": "oracle",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\structured-json-diagnostics-error",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "structured-json-diagnostics-error-oracle",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\structured-json-diagnostics-error-oracle",
+      "grading_summary": {
+        "reward": 1.0,
+        "feature": {
+          "passed": 6,
+          "failed_or_error": 0,
+          "total": 6,
+          "rc": 0
+        },
+        "regression": {
+          "passed": 79,
+          "failed_or_error": 0,
+          "total": 80,
+          "rc": 0
+        },
+        "feature_tail": "......                                                                   [100%]\n6 passed in 0.04s\n",
+        "regression_tail": "...............................s........................................ [ 90%]\n........                                                                 [100%]\n79 passed, 1 skipped in 0.62s\n"
+      },
+      "output_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:21 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 21s\nResults written to \nE:\\innodata-hackthon\\jobs\\structured-json-diagnostics-error-oracle\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\structured-json-diagnostics-error-oracle`\n"
+    },
+    "passed_matrix": true
+  },
+  {
+    "slug": "tabular-grid-help-formatter",
+    "task_dir": "E:\\innodata-hackthon\\outputs\\tasks\\tabular-grid-help-formatter",
+    "nop": {
+      "slug": "tabular-grid-help-formatter",
+      "agent": "nop",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\tabular-grid-help-formatter",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "tabular-grid-help-formatter-nop",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\tabular-grid-help-formatter-nop",
+      "grading_summary": {
+        "reward": 0.0,
+        "feature": {
+          "passed": 0,
+          "failed_or_error": 8,
+          "total": 8,
+          "rc": 1
+        },
+        "regression": {
+          "passed": 38,
+          "failed_or_error": 0,
+          "total": 38,
+          "rc": 0
+        },
+        "feature_tail": "tests/test_feature_tabular_grid_help_formatter.py:103: in test_write_grid_narrow_terminal_width\n    formatter.write_grid(rows, headers=[\"HeaderOne\", \"HeaderTwo\"], border=True)\n    ^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'HelpFormatter' object has no attribute 'write_grid'\n__________________________ test_write_grid_no_headers __________________________\ntests/test_feature_tabular_grid_help_formatter.py:115: in test_write_grid_no_headers\n    formatter.write_grid(rows, headers=None, border=True)\n    ^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'HelpFormatter' object has no attribute 'write_grid'\n=========================== short test summary info ============================\nFAILED tests/test_feature_tabular_grid_help_formatter.py::test_write_grid_boxed_with_headers\nFAILED tests/test_feature_tabular_grid_help_formatter.py::test_write_grid_border_default_is_true\nFAILED tests/test_feature_tabular_grid_help_formatter.py::test_write_grid_col_spacing_exact_count\nFAILED tests/test_feature_tabular_grid_help_formatter.py::test_write_grid_border_false_explicit\nFAILED tests/test_feature_tabular_grid_help_formatter.py::test_write_grid_respects_indentation\nFAILED tests/test_feature_tabular_grid_help_formatter.py::test_write_grid_multiline_cells\nFAILED tests/test_feature_tabular_grid_help_formatter.py::test_write_grid_narrow_terminal_width\nFAILED tests/test_feature_tabular_grid_help_formatter.py::test_write_grid_no_headers\n8 failed in 0.14s\n",
+        "regression_tail": "......................................                                   [100%]\n38 passed in 0.14s\n"
+      },
+      "output_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:18 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 18s\nResults written to \nE:\\innodata-hackthon\\jobs\\tabular-grid-help-formatter-nop\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\tabular-grid-help-formatter-nop`\n"
+    },
+    "oracle": {
+      "slug": "tabular-grid-help-formatter",
+      "agent": "oracle",
+      "command": [
+        "E:\\innodata-hackthon\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "E:\\innodata-hackthon\\outputs\\tasks\\tabular-grid-help-formatter",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "E:\\innodata-hackthon\\jobs",
+        "--job-name",
+        "tabular-grid-help-formatter-oracle",
+        "--delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "job_output_dir": "E:\\innodata-hackthon\\jobs\\tabular-grid-help-formatter-oracle",
+      "grading_summary": {
+        "reward": 1.0,
+        "feature": {
+          "passed": 8,
+          "failed_or_error": 0,
+          "total": 8,
+          "rc": 0
+        },
+        "regression": {
+          "passed": 38,
+          "failed_or_error": 0,
+          "total": 38,
+          "rc": 0
+        },
+        "feature_tail": "........                                                                 [100%]\n8 passed in 0.05s\n",
+        "regression_tail": "......................................                                   [100%]\n38 passed in 0.17s\n"
+      },
+      "output_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:20 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 20s\nResults written to \nE:\\innodata-hackthon\\jobs\\tabular-grid-help-formatter-oracle\\result.json\nInspect results by running `harbor view E:\\innodata-hackthon\\jobs`\nShare results by running `harbor upload \nE:\\innodata-hackthon\\jobs\\tabular-grid-help-formatter-oracle`\n"
+    },
+    "passed_matrix": true
+  }
+]

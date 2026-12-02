@@ -1,0 +1,9 @@
+[
+  "tests/test_feature_custom_regex_param_type.py::test_regex_pattern_init_invalid",
+  "tests/test_feature_custom_regex_param_type.py::test_regex_pattern_match_string_success",
+  "tests/test_feature_custom_regex_param_type.py::test_regex_pattern_match_failure",
+  "tests/test_feature_custom_regex_param_type.py::test_regex_pattern_group_dict_extraction",
+  "tests/test_feature_custom_regex_param_type.py::test_regex_pattern_group_dict_no_named_groups",
+  "tests/test_feature_custom_regex_param_type.py::test_regex_pattern_precompiled_pattern",
+  "tests/test_feature_custom_regex_param_type.py::test_regex_pattern_cli_integration"
+]
