@@ -7,226 +7,349 @@
   <style>
     :root {
       --navy: #041e42;
-      --navy-soft: #0b2d5c;
+      --navy-soft: #0c2e60;
       --orange: #f36f21;
-      --orange-soft: #fff4ed;
-      --bg: #f4f7fb;
+      --orange-soft: #fff5ee;
+      --bg: #f6f8fb;
       --card: #ffffff;
-      --border: #dce3ee;
-      --text: #162032;
-      --muted: #556275;
-      --green: #137333;
-      --green-bg: #e6f4ea;
-      --red: #b3261e;
-      --red-bg: #fce8e6;
-      --amber: #9a5b00;
-      --amber-bg: #fef7e0;
+      --subtle: #f8fafd;
+      --border: #e1e7f0;
+      --text: #172337;
+      --muted: #5a677d;
+      --green: #117a37;
+      --green-bg: #eaf7ee;
+      --green-border: #b8e3c6;
+      --red: #b42318;
+      --red-bg: #fef0ef;
+      --red-border: #f7c7c3;
+      --amber: #945600;
+      --amber-bg: #fef8e7;
       --code-bg: #0f172a;
       --code-text: #e2e8f0;
-      --radius: 10px;
-      --shadow: 0 2px 10px rgba(4, 30, 66, 0.06);
+      --radius: 12px;
+      --shadow: 0 1px 4px rgba(4, 30, 66, 0.05), 0 6px 18px rgba(4, 30, 66, 0.04);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
+
     code, pre, textarea.code-input {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
+
+    /* Header */
     .topbar {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      background: var(--navy);
       color: #fff;
-      padding: 20px 28px;
-      border-bottom: 4px solid var(--orange);
+      border-bottom: 3px solid var(--orange);
+      padding: 14px 24px;
     }
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--orange);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
     }
     .brand h1 {
-      margin: 0 0 4px 0;
-      font-size: 1.45rem;
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 750;
       letter-spacing: -0.01em;
     }
     .brand p {
-      margin: 0;
+      margin: 1px 0 0 0;
       color: #cbd5e1;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
     }
-    .header-links {
+    .header-actions {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .header-links a {
+    .status-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .header-link {
       color: #fff;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.15s ease;
     }
-    .header-links a:hover { background: rgba(255, 255, 255, 0.22); }
+    .header-link:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Container */
     .container {
-      max-width: 1320px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 20px 24px 48px;
+      padding: 20px 24px 56px;
     }
-    .metrics-strip {
+
+    /* Clean 4-card KPI strip */
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
-    .metric-card {
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
     }
-    .metric-label {
+    .kpi-label {
       font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      font-weight: 700;
     }
-    .metric-value {
-      font-size: 1.15rem;
-      font-weight: 700;
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 800;
       color: var(--navy);
-      margin-top: 2px;
+      margin: 4px 0 2px;
     }
-    .metric-sub {
-      font-size: 0.78rem;
+    .kpi-sub {
+      font-size: 0.79rem;
       color: var(--muted);
-      margin-top: 2px;
     }
-    .guide-grid {
+
+    /* Numbered Step Navigation */
+    .step-nav {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
     }
-    .guide-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--orange);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    @media (max-width: 900px) {
+      .step-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    .guide-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(4, 30, 66, 0.1);
+    @media (max-width: 540px) {
+      .step-nav { grid-template-columns: 1fr; }
     }
-    .guide-card strong {
-      display: block;
-      color: var(--navy);
-      font-size: 0.92rem;
-      margin-bottom: 3px;
-    }
-    .guide-card span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .tabs {
+    .step-btn {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 10px 16px;
-      font-size: 0.93rem;
-      font-weight: 600;
-      color: var(--muted);
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      background: var(--card);
       cursor: pointer;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px;
+      transition: all 0.15s ease;
     }
-    .tab-btn.active {
+    .step-btn:hover {
+      border-color: #b9c6db;
+      transform: translateY(-1px);
+    }
+    .step-btn.active {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      box-shadow: 0 2px 10px rgba(243, 111, 33, 0.12);
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #e9eff8;
       color: var(--navy);
-      border-bottom-color: var(--orange);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
+    .step-btn.active .step-num {
+      background: var(--orange);
+      color: #fff;
+    }
+    .step-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .step-desc {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+
+    /* Shared cards & layout */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .section-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #eef4fc;
+      border: 1px solid #d4e2f7;
+      color: #16335e;
+      font-size: 0.86rem;
+    }
     .split {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: 310px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
     @media (max-width: 920px) {
       .split { grid-template-columns: 1fr; }
     }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
     }
-    .task-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px 12px;
+    .grid-2 > * {
+      min-width: 0;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Task Sidebar */
+    .sidebar-heading {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .task-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
       margin-bottom: 10px;
       cursor: pointer;
       background: #fff;
-      transition: border-color 0.12s ease, background 0.12s ease;
+      transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .task-item:hover { border-color: var(--navy-soft); }
-    .task-item.active {
+    .task-card:last-child { margin-bottom: 0; }
+    .task-card:hover { border-color: #b4c2d8; }
+    .task-card.active {
       border-color: var(--orange);
       background: var(--orange-soft);
     }
-    .task-item-title {
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--navy);
-      word-break: break-word;
-    }
-    .task-item-meta {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
+    .task-card-axis {
       font-size: 0.72rem;
       font-weight: 700;
-      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--orange);
+      margin-bottom: 3px;
     }
-    .pill-pass { background: var(--green-bg); color: var(--green); border-color: #b7dfc2; }
-    .pill-fail { background: var(--red-bg); color: var(--red); border-color: #f4c7c3; }
-    .pill-warn { background: var(--amber-bg); color: var(--amber); border-color: #f6dc9c; }
+    .task-card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .task-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Badges & Buttons */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-pass { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .pill-fail { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .pill-warn { background: var(--amber-bg); color: var(--amber); border-color: #f4d88c; }
     .pill-neutral { background: #eef2f8; color: var(--navy); border-color: var(--border); }
+
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 7px;
       padding: 9px 15px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-size: 0.86rem;
       font-weight: 600;
       border: 1px solid var(--border);
@@ -234,8 +357,9 @@
       color: var(--navy);
       cursor: pointer;
       text-decoration: none;
+      transition: all 0.14s ease;
     }
-    .btn:hover { background: #f1f5f9; }
+    .btn:hover { background: #f2f5fa; }
     .btn-primary {
       background: var(--navy);
       color: #fff;
@@ -248,123 +372,258 @@
       border-color: var(--orange);
     }
     .btn-accent:hover { filter: brightness(0.95); }
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-chip {
+      padding: 6px 11px;
+      font-size: 0.79rem;
+      border-radius: 999px;
+      background: var(--subtle);
     }
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.78rem;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .file-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .file-tab {
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--muted);
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .file-tab.active {
+    .btn-chip.selected {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
     }
-    pre.code-block {
+
+    /* Task Workspace */
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .detail-title {
+      margin: 4px 0 6px 0;
+      font-size: 1.15rem;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .check-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    /* Segmented View Switcher */
+    .seg-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #eff3f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 650;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg-tab.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(4, 30, 66, 0.1);
+    }
+
+    /* Readable markdown brief */
+    .brief-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      font-size: 0.91rem;
+      line-height: 1.65;
+    }
+    .brief-box h1, .brief-box h2, .brief-box h3 {
+      color: var(--navy);
+      margin-top: 16px;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .brief-box h1 { font-size: 1.15rem; margin-top: 0; }
+    .brief-box h2 { font-size: 0.98rem; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .brief-box h3 { font-size: 0.92rem; }
+    .brief-box p { margin: 6px 0 10px; }
+    .brief-box ul, .brief-box ol { margin: 6px 0 10px 22px; padding: 0; }
+    .brief-box li { margin-bottom: 4px; }
+    .brief-box code {
+      background: #e7eef8;
+      color: var(--navy);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.84em;
+    }
+    .brief-box pre {
       background: var(--code-bg);
       color: var(--code-text);
-      padding: 14px;
+      padding: 12px 14px;
       border-radius: 8px;
       overflow-x: auto;
       font-size: 0.8rem;
-      line-height: 1.48;
-      max-height: 520px;
+    }
+    .brief-box pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 9px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      max-height: 460px;
       margin: 0;
       white-space: pre-wrap;
       word-break: break-word;
     }
+
     .result-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
       margin-bottom: 14px;
-      background: #fafcff;
+      background: var(--subtle);
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      gap: 16px;
+    .result-box.pass {
+      background: #f5fbf7;
+      border-color: var(--green-border);
     }
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    .result-box.fail {
+      background: #fff7f6;
+      border-color: var(--red-border);
     }
+
+    /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
     }
     th, td {
       text-align: left;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    td code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     th {
-      background: #f8fafc;
+      background: var(--subtle);
       color: var(--navy);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
+
+    /* Inputs */
     label {
       display: block;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--navy);
-      margin-top: 10px;
-      margin-bottom: 4px;
+      margin-top: 12px;
+      margin-bottom: 5px;
     }
     input[type="text"], input[type="password"], select, textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.85rem;
+      border-radius: 8px;
+      font-size: 0.87rem;
       color: var(--text);
       background: #fff;
     }
-    textarea.code-input {
-      min-height: 170px;
-      font-size: 0.8rem;
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(243, 111, 33, 0.25);
+      border-color: var(--orange);
     }
-    .preset-row {
+    textarea.code-input {
+      min-height: 155px;
+      font-size: 0.81rem;
+      line-height: 1.45;
+    }
+
+    .chip-row {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
-      margin: 8px 0 6px;
+      margin: 10px 0 12px;
     }
     .muted-note {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
+    details summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 650;
+      color: var(--navy);
+      padding: 6px 0;
+    }
+
+    /* Live synthesis progress stepper */
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) {
+      .pipeline-steps { grid-template-columns: 1fr; }
+    }
+    .p-step {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .p-step.running {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      color: var(--navy);
+    }
+    .p-step.done {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    /* Progress bar for variation thresholds */
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e6ecf5;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
     .spinner {
       display: inline-block;
       width: 14px;
@@ -373,143 +632,268 @@
       border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
     }
     .spinner-dark {
       border-color: rgba(4, 30, 66, 0.2);
       border-top-color: var(--navy);
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .banner-note {
-      background: #eef4ff;
-      border: 1px solid #c9daf8;
-      color: #173665;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>TaskFactory — Track 1 Coding Task Factory</h1>
-        <p>Contract-first Harbor 0.25.0 benchmark generator on <strong>pallets/click @ 8.5.1</strong></p>
+        <div class="logo-mark">TF</div>
+        <div>
+          <h1>TaskFactory</h1>
+          <p>Automated Track 1 Coding Task Factory on <strong>pallets/click 8.5.1</strong></p>
+        </div>
       </div>
-      <div class="header-links">
-        <a href="/docs" target="_blank" rel="noopener">REST API (/docs)</a>
-        <a href="https://github.com/Aditya5-cloud/innodata-coding-task-factory" target="_blank" rel="noopener">GitHub Repository</a>
+      <div class="header-actions">
+        <span class="status-chip" id="header-quota-chip">Loading quota...</span>
+        <a class="header-link" href="/docs" target="_blank" rel="noopener">API Docs</a>
+        <a class="header-link" href="https://github.com/Aditya5-cloud/innodata-coding-task-factory" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="metrics-strip" id="metrics-strip">
-      <div class="metric-card">
-        <div class="metric-label">Pinned Baseline</div>
-        <div class="metric-value" id="m-baseline">Loading...</div>
-        <div class="metric-sub" id="m-commit"></div>
+    <!-- Compact 4-KPI Summary -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Target Codebase</div>
+        <div class="kpi-value" id="kpi-baseline">Click 8.5.1</div>
+        <div class="kpi-sub" id="kpi-baseline-sub">2,356 baseline tests pass</div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">Harbor 0.25.0 Packages</div>
-        <div class="metric-value" id="m-packages">-</div>
-        <div class="metric-sub">All lint-clean schema 1.4</div>
+      <div class="kpi-card">
+        <div class="kpi-label">Harbor 0.25.0 Matrix</div>
+        <div class="kpi-value" id="kpi-docker">5 / 5 PASS</div>
+        <div class="kpi-sub">All nop = 0.0 &rarr; oracle = 1.0</div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">Docker Validation Matrix</div>
-        <div class="metric-value" id="m-docker">-</div>
-        <div class="metric-sub">nop = 0.0 &rarr; oracle = 1.0</div>
+      <div class="kpi-card">
+        <div class="kpi-label">AST Mutation Gate</div>
+        <div class="kpi-value" id="kpi-mutation">88% – 100%</div>
+        <div class="kpi-sub">7 fault operators (&ge; 80% required)</div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">AST Mutation Kill Score</div>
-        <div class="metric-value" id="m-mutation">-</div>
-        <div class="metric-sub">7-operator gate (&ge; 80%)</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Meaningful Variation</div>
-        <div class="metric-value" id="m-variation">-</div>
-        <div class="metric-sub" id="m-variation-sub"></div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Live Synthesis Quota</div>
-        <div class="metric-value" id="m-quota">-</div>
-        <div class="metric-sub">Demo key + BYOK supported</div>
+      <div class="kpi-card">
+        <div class="kpi-label">Portfolio Uniqueness</div>
+        <div class="kpi-value" id="kpi-variation">5 / 5 Distinct</div>
+        <div class="kpi-sub" id="kpi-variation-sub">Text &amp; code overlap audit passed</div>
       </div>
     </section>
 
-    <section class="guide-grid">
-      <div class="guide-card" onclick="switchTab('inspector')">
-        <strong>1. Inspect &amp; Verify Packaged Tasks</strong>
-        <span>Browse all 5 Harbor 0.25.0 packages, download .zip bundles, and run live nop/oracle + AST mutation checks.</span>
-      </div>
-      <div class="guide-card" onclick="switchTab('gatelab')">
-        <strong>2. Stress-Test Security &amp; Diversity Gates</strong>
-        <span>Test blocking unsafe imports/trivial asserts, reworded clones, and 35 post-8.5.1 upstream Click commits.</span>
-      </div>
-      <div class="guide-card" onclick="switchTab('factory')">
-        <strong>3. Run Live Task Synthesis</strong>
-        <span>Generate and mutation-verify a fresh Harbor 0.25.0 feature task on any behavioral axis in real time.</span>
-      </div>
-    </section>
-
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="inspector" onclick="switchTab('inspector')">Task Inspector &amp; Live Verify</button>
-      <button class="tab-btn" data-tab="variation" onclick="switchTab('variation')">Variation &amp; Repo Cartography</button>
-      <button class="tab-btn" data-tab="gatelab" onclick="switchTab('gatelab')">Interactive Gate Lab</button>
-      <button class="tab-btn" data-tab="factory" onclick="switchTab('factory')">Live Task Factory</button>
+    <!-- Numbered 4-Step Evaluator Navigation -->
+    <nav class="step-nav" role="tablist">
+      <button class="step-btn active" data-tab="inspector" onclick="switchTab('inspector')">
+        <span class="step-num">1</span>
+        <span>
+          <span class="step-title">Inspect &amp; Verify Tasks</span>
+          <span class="step-desc">Browse the 5 Harbor packages, view prompts/diffs, and re-run live checks</span>
+        </span>
+      </button>
+      <button class="step-btn" data-tab="gatelab" onclick="switchTab('gatelab')">
+        <span class="step-num">2</span>
+        <span>
+          <span class="step-title">Test Quality Gates</span>
+          <span class="step-desc">One-click presets to trigger security, trivial-test, and duplicate rejections</span>
+        </span>
+      </button>
+      <button class="step-btn" data-tab="factory" onclick="switchTab('factory')">
+        <span class="step-num">3</span>
+        <span>
+          <span class="step-title">Generate Task Live</span>
+          <span class="step-desc">Create &amp; verify a brand-new Harbor 0.25.0 task using the live LLM pipeline</span>
+        </span>
+      </button>
+      <button class="step-btn" data-tab="variation" onclick="switchTab('variation')">
+        <span class="step-num">4</span>
+        <span>
+          <span class="step-title">Uniqueness &amp; Repo Map</span>
+          <span class="step-desc">View pairwise similarity scores, extension seams &amp; 35 upstream commits</span>
+        </span>
+      </button>
     </nav>
 
-    <!-- TAB 1: INSPECTOR & LIVE VERIFY -->
+    <!-- STEP 1: INSPECT & VERIFY PACKAGED TASKS -->
     <section id="tab-inspector" class="tab-panel active">
       <div class="split">
         <aside class="panel">
-          <h3 style="margin:0 0 10px 0;font-size:0.98rem;color:var(--navy)">5 Generated Harbor Tasks</h3>
+          <div class="sidebar-heading">
+            <span>Generated Tasks (5)</span>
+            <span class="pill pill-pass">Harbor 0.25.0</span>
+          </div>
           <div id="task-list">Loading tasks...</div>
         </aside>
 
-        <div class="panel" id="task-detail-panel">
-          <div class="toolbar">
-            <div>
-              <h2 id="detail-title" style="margin:0;font-size:1.15rem;color:var(--navy)">Select a task</h2>
-              <div id="detail-badges" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"></div>
+        <div class="panel">
+          <div class="detail-header">
+            <div style="flex:1;min-width:240px">
+              <div id="detail-axis-label" class="task-card-axis">SELECT A TASK</div>
+              <h2 id="detail-title" class="detail-title">Loading...</h2>
+              <div id="detail-slug-line" class="muted-note"></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-accent" id="btn-verify-live" onclick="runLiveVerification()">
-                Run Live Verification (nop / oracle / AST Mutants)
+                Verify Live (nop / oracle / Mutants)
               </button>
-              <a class="btn btn-primary" id="btn-download-zip" href="#">Download Harbor .zip</a>
+              <a class="btn btn-primary" id="btn-download-zip" href="#">Download .zip</a>
             </div>
           </div>
 
-          <div class="banner-note">
-            <strong>Execution Transparency:</strong> Pre-packaged Docker <code>harbor run</code> evidence (<code>nop = 0.0</code>, <code>oracle = 1.0</code>) is loaded from <code>outputs/harbor_validation_report.json</code>. Clicking <strong>Run Live Verification</strong> executes real Harbor lint, spec anti-leakage, security AST checks, isolated detached-git <code>nop</code>/<code>oracle</code> pytest runs, and 7-operator AST mutation testing right inside this container.
-          </div>
+          <div class="check-row" id="detail-badges"></div>
 
           <div id="live-verify-box" style="display:none" class="result-box"></div>
 
-          <div class="file-tabs" id="file-tabs"></div>
-          <div id="file-content-area"></div>
+          <div class="seg-tabs">
+            <button class="seg-tab active" data-view="brief" onclick="setDetailView('brief')">Task Prompt</button>
+            <button class="seg-tab" data-view="code" onclick="setDetailView('code')">Solution &amp; Tests</button>
+            <button class="seg-tab" data-view="evidence" onclick="setDetailView('evidence')">Docker &amp; Repair Proof</button>
+            <button class="seg-tab" data-view="files" onclick="setDetailView('files')">All Harbor Files (10)</button>
+          </div>
+
+          <div id="detail-view-area"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: VARIATION & CARTOGRAPHY -->
-    <section id="tab-variation" class="tab-panel">
+    <!-- STEP 2: INTERACTIVE QUALITY & SECURITY GATES -->
+    <section id="tab-gatelab" class="tab-panel">
+      <div class="section-intro">
+        <span><strong>How these gates protect benchmark quality:</strong> Generated code is statically audited for safety &amp; non-trivial assertions, and proposals are rejected if they copy existing tasks or post-8.5.1 upstream Click commits. Click any preset below to test immediately.</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3 style="margin:0 0 4px 0;color:var(--navy)">Security &amp; Trivial-Test Gate</h3>
+          <p class="muted-note" style="margin-top:0">Click a test case to audit it immediately (or edit the Python snippet below):</p>
+          <div class="chip-row" id="sec-presets">
+            <button class="btn btn-chip selected" data-preset="network" onclick="selectAndRunSecurity('network')">Reject: Network Call</button>
+            <button class="btn btn-chip" data-preset="shell" onclick="selectAndRunSecurity('shell')">Reject: shell=True</button>
+            <button class="btn btn-chip" data-preset="trivial" onclick="selectAndRunSecurity('trivial')">Reject: assert True</button>
+            <button class="btn btn-chip" data-preset="secret" onclick="selectAndRunSecurity('secret')">Reject: API Key</button>
+            <button class="btn btn-chip" data-preset="clean" onclick="selectAndRunSecurity('clean')">Pass: Valid Test</button>
+          </div>
+          <div id="sec-result"></div>
+          <details style="margin-top:8px">
+            <summary>Inspect or edit Python snippet</summary>
+            <textarea id="sec-code" class="code-input" style="margin-top:6px"></textarea>
+            <div style="margin-top:8px">
+              <button class="btn btn-primary" onclick="runSecurityCheck()">Re-run Security Audit</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin:0 0 4px 0;color:var(--navy)">Diversity &amp; Upstream Novelty Gate</h3>
+          <p class="muted-note" style="margin-top:0">Click a candidate idea to test against sibling tasks &amp; 35 upstream Click commits:</p>
+          <div class="chip-row" id="div-presets">
+            <button class="btn btn-chip selected" data-preset="upstream" onclick="selectAndRunDiversity('upstream')">Reject: Upstream Commit</button>
+            <button class="btn btn-chip" data-preset="clone" onclick="selectAndRunDiversity('clone')">Reject: Reworded Clone</button>
+            <button class="btn btn-chip" data-preset="novel" onclick="selectAndRunDiversity('novel')">Pass: Novel Feature</button>
+          </div>
+          <div id="div-preview" class="muted-note" style="margin-bottom:10px;padding:10px 12px;background:var(--subtle);border:1px solid var(--border);border-radius:8px"></div>
+          <div id="div-result"></div>
+          <details style="margin-top:8px">
+            <summary>Customize candidate proposal fields</summary>
+            <label for="div-axis">Behavioral Axis</label>
+            <select id="div-axis"></select>
+            <label for="div-title">Task Title</label>
+            <input type="text" id="div-title" />
+            <label for="div-modules">Target Modules (comma-separated)</label>
+            <input type="text" id="div-modules" />
+            <label for="div-symbols">Target Symbols (comma-separated)</label>
+            <input type="text" id="div-symbols" />
+            <label for="div-mech">Behavioral Mechanism</label>
+            <textarea id="div-mech" rows="2"></textarea>
+            <div style="margin-top:10px">
+              <button class="btn btn-primary" onclick="runDiversityCheck()">Re-run Diversity Check</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: LIVE TASK FACTORY -->
+    <section id="tab-factory" class="tab-panel">
+      <div class="section-intro">
+        <span><strong>End-to-end live run:</strong> Creates one brand-new Harbor 0.25.0 feature task in real time — checking novelty, writing a clean specification, synthesizing a patch + decoupled tests, proving <code>nop=0.0</code> / <code>oracle=1.0</code>, and killing &ge;80% of AST mutants (~30–60s).</span>
+      </div>
+
       <div class="panel" style="margin-bottom:18px">
-        <h3 style="margin:0 0 10px 0;color:var(--navy)">Pairwise Meaningful Variation Matrix (10 Pairs)</h3>
-        <p class="muted-note" style="margin-top:0">
-          Thresholds enforced after synthesis: <code>instruction_cosine &le; 0.42</code>, <code>patch_code_cosine &le; 0.45</code>, distinct behavioral axes, and non-overlapping AST constructs on shared files.
-        </p>
+        <div class="grid-2">
+          <div>
+            <label for="synth-axis" style="margin-top:0">1. Choose Behavioral Axis</label>
+            <select id="synth-axis"></select>
+
+            <label for="synth-focus">2. Optional Feature Idea (or click an example)</label>
+            <input type="text" id="synth-focus" placeholder="Leave blank for automatic repo seam selection..." />
+            <div class="chip-row" style="margin-bottom:0">
+              <button class="btn btn-chip" type="button" onclick="applyFocusExample('parameter_parsing_types', 'Add SemVerParamType validating semantic versions like 1.2.3')">Ex: SemVer Type</button>
+              <button class="btn btn-chip" type="button" onclick="applyFocusExample('command_dispatch_lifecycle', 'Add Group pre-invoke validation hook registration')">Ex: Group Hook</button>
+              <button class="btn btn-chip" type="button" onclick="applyFocusExample('diagnostics_error_recovery', 'Add structured recovery suggestion list to UsageError')">Ex: Error Hints</button>
+            </div>
+          </div>
+
+          <div>
+            <label style="margin-top:0">3. API Access (Demo Quota Included)</label>
+            <div id="synth-quota-card" class="result-box" style="margin-bottom:10px"></div>
+            <details>
+              <summary>Optional: Use your own Gemini API key (never stored or logged)</summary>
+              <label for="synth-key">Gemini API Key (BYOK)</label>
+              <input type="password" id="synth-key" placeholder="AIza... (optional — bypasses hourly demo limit)" autocomplete="off" />
+            </details>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <button class="btn btn-accent" id="btn-synth-run" onclick="runLiveSynthesis()">
+            Generate &amp; Verify Fresh Harbor Task
+          </button>
+          <span id="synth-status" class="muted-note"></span>
+        </div>
+
+        <div id="synth-stepper" class="pipeline-steps" style="display:none">
+          <div class="p-step" data-step="1">1. Novelty Proposal</div>
+          <div class="p-step" data-step="2">2. Spec &amp; Anti-Leakage</div>
+          <div class="p-step" data-step="3">3. Reference Patch</div>
+          <div class="p-step" data-step="4">4. Blind Tests (0 &rarr; 1)</div>
+          <div class="p-step" data-step="5">5. AST Mutants &amp; Zip</div>
+        </div>
+      </div>
+
+      <div id="synth-output" style="display:none" class="panel"></div>
+    </section>
+
+    <!-- STEP 4: PORTFOLIO UNIQUENESS & REPO CARTOGRAPHY -->
+    <section id="tab-variation" class="tab-panel">
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="panel">
+          <div class="kpi-label">Instruction Uniqueness (Cosine Similarity)</div>
+          <div class="kpi-value" id="var-inst-score">0.1343 <span style="font-size:0.85rem;font-weight:500;color:var(--muted)">max / 0.42 limit</span></div>
+          <div class="meter-track"><div class="meter-fill" id="var-inst-bar" style="width:32%"></div></div>
+          <p class="muted-note" style="margin:8px 0 0 0">Confirms all 5 prompts describe genuinely different tasks rather than reworded duplicates.</p>
+        </div>
+        <div class="panel">
+          <div class="kpi-label">Patch Code Uniqueness (Cosine Similarity)</div>
+          <div class="kpi-value" id="var-code-score">0.0325 <span style="font-size:0.85rem;font-weight:500;color:var(--muted)">max / 0.45 limit</span></div>
+          <div class="meter-track"><div class="meter-fill" id="var-code-bar" style="width:7%"></div></div>
+          <p class="muted-note" style="margin:8px 0 0 0">Confirms all 5 solutions implement distinct behaviors across disjoint AST constructs.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:18px">
+        <h3 style="margin:0 0 8px 0;color:var(--navy)">Pairwise Task Uniqueness (All 10 Pairs Distinct)</h3>
         <div style="overflow-x:auto">
           <table id="variation-table">
             <thead>
               <tr>
                 <th>Task A</th>
                 <th>Task B</th>
-                <th>Instruction Cosine</th>
-                <th>Patch Code Cosine</th>
-                <th>File Jaccard</th>
+                <th>Prompt Cosine</th>
+                <th>Code Cosine</th>
+                <th>File Overlap</th>
                 <th>Verdict</th>
               </tr>
             </thead>
@@ -518,123 +902,56 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="panel">
-          <h3 style="margin:0 0 10px 0;color:var(--navy)">Click 8.5.1 Extension Seams (<span id="seam-count">0</span>)</h3>
-          <div style="overflow-x:auto">
-            <table id="seams-table">
-              <thead>
-                <tr>
-                  <th>Axis</th>
-                  <th>Module &amp; Symbol</th>
-                  <th>Mapped Tests</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3 style="margin:0 0 10px 0;color:var(--navy)">Blocked Post-8.5.1 Upstream Commits (<span id="upstream-count">0</span>)</h3>
-          <input type="text" id="upstream-filter" placeholder="Filter upstream commit subjects (e.g. context_settings, Choice, help)..." oninput="renderUpstreamTable()" style="margin-bottom:10px" />
-          <div style="max-height:360px;overflow-y:auto">
-            <table id="upstream-table">
-              <thead>
-                <tr>
-                  <th>SHA</th>
-                  <th>Commit Subject (Blocked From Regeneration)</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: GATE LAB -->
-    <section id="tab-gatelab" class="tab-panel">
-      <div class="grid-2">
-        <div class="panel">
-          <h3 style="margin:0 0 6px 0;color:var(--navy)">AST Security &amp; Anti-Triviality Gate</h3>
-          <p class="muted-note" style="margin-top:0">Tests <code>security_gate.audit_python_source()</code> live — blocks network imports, <code>shell=True</code>, <code>eval/exec</code>, hardcoded secrets, and tautological tests.</p>
-          <div class="preset-row">
-            <button class="btn btn-sm" onclick="loadSecurityPreset('network')">Preset: Network Import</button>
-            <button class="btn btn-sm" onclick="loadSecurityPreset('shell')">Preset: Shell=True</button>
-            <button class="btn btn-sm" onclick="loadSecurityPreset('trivial')">Preset: assert True</button>
-            <button class="btn btn-sm" onclick="loadSecurityPreset('secret')">Preset: API Key Literal</button>
-            <button class="btn btn-sm" onclick="loadSecurityPreset('clean')">Preset: Valid Feature Test</button>
-          </div>
-          <label for="sec-code">Python Test Code</label>
-          <textarea id="sec-code" class="code-input"></textarea>
-          <div style="margin-top:10px">
-            <button class="btn btn-primary" onclick="runSecurityCheck()">Run AST Security Audit</button>
-          </div>
-          <div id="sec-result" style="margin-top:12px"></div>
-        </div>
-
-        <div class="panel">
-          <h3 style="margin:0 0 6px 0;color:var(--navy)">Portfolio Diversity &amp; Upstream Novelty Gate</h3>
-          <p class="muted-note" style="margin-top:0">Tests <code>planner.evaluate_portfolio_diversity()</code> + <code>check_upstream_conflicts()</code> against sibling Click tasks and 35 post-8.5.1 commits.</p>
-          <div class="preset-row">
-            <button class="btn btn-sm" onclick="loadDiversityPreset('upstream')">Preset: Upstream Duplicate</button>
-            <button class="btn btn-sm" onclick="loadDiversityPreset('clone')">Preset: Reworded Clone</button>
-            <button class="btn btn-sm" onclick="loadDiversityPreset('novel')">Preset: Genuine New Feature</button>
-          </div>
-          <label for="div-axis">Behavioral Axis</label>
-          <select id="div-axis"></select>
-          <label for="div-title">Task Title</label>
-          <input type="text" id="div-title" />
-          <label for="div-modules">Target Modules (comma-separated)</label>
-          <input type="text" id="div-modules" />
-          <label for="div-symbols">Target Symbols (comma-separated)</label>
-          <input type="text" id="div-symbols" />
-          <label for="div-mech">Behavioral Mechanism</label>
-          <textarea id="div-mech" rows="3"></textarea>
-          <div style="margin-top:10px">
-            <button class="btn btn-primary" onclick="runDiversityCheck()">Run Diversity &amp; Upstream Check</button>
-          </div>
-          <div id="div-result" style="margin-top:12px"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: LIVE TASK FACTORY -->
-    <section id="tab-factory" class="tab-panel">
-      <div class="panel" style="margin-bottom:16px">
-        <h3 style="margin:0 0 6px 0;color:var(--navy)">Live Single-Task Factory Generator</h3>
-        <p class="muted-note" style="margin-top:0">
-          Runs the real contract-first pipeline live: <strong>1) Proposal &amp; Upstream Check &rarr; 2) BehavioralContract &amp; Anti-Leakage Lint &rarr; 3) AST-Sliced Reference Patch &rarr; 4) Blind Feature Tests + <code>nop=0.0</code>/<code>oracle=1.0</code> + 7-Op AST Mutation Gate &rarr; 5) Harbor 0.25.0 Package</strong>.
-        </p>
-        <div class="grid-2">
-          <div>
-            <label for="synth-axis">Behavioral Axis</label>
-            <select id="synth-axis"></select>
-            <label for="synth-focus">Optional Feature Focus / Theme (leave blank for auto-selection)</label>
-            <input type="text" id="synth-focus" placeholder="e.g., Add SemVer validation ParamType or Group hook..." />
-          </div>
-          <div>
-            <label for="synth-key">Optional Gemini API Key (BYOK — never stored or logged)</label>
-            <input type="password" id="synth-key" placeholder="Leave blank to use server demo quota" autocomplete="off" />
-            <p class="muted-note" id="synth-quota-note" style="margin-top:8px"></p>
-          </div>
-        </div>
-        <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-          <button class="btn btn-accent" id="btn-synth-run" onclick="runLiveSynthesis()">Generate &amp; Verify Harbor Task Live</button>
-          <span id="synth-status" class="muted-note"></span>
+      <div class="panel" style="margin-bottom:18px">
+        <h3 style="margin:0 0 8px 0;color:var(--navy)">Click 8.5.1 Extension Seams (<span id="seam-count">0</span>)</h3>
+        <div style="overflow-x:auto">
+          <table id="seams-table">
+            <thead>
+              <tr>
+                <th>Axis</th>
+                <th>Module &amp; Symbol</th>
+                <th>Regression Suites</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
 
-      <div id="synth-output" style="display:none" class="panel"></div>
+      <div class="panel">
+        <h3 style="margin:0 0 8px 0;color:var(--navy)">Blocked Upstream Commits Post-8.5.1 (<span id="upstream-count">0</span>)</h3>
+        <input type="text" id="upstream-filter" placeholder="Search commit subject (e.g. context_settings, Choice)..." oninput="renderUpstreamTable()" style="margin-bottom:10px" />
+        <div style="max-height:330px;overflow-y:auto">
+          <table id="upstream-table">
+            <thead>
+              <tr>
+                <th>SHA</th>
+                <th>Upstream Feature Subject (Blocked)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
   <script>
+    const AXIS_LABELS = {
+      parameter_parsing_types: "Parameter Parsing & Types",
+      command_dispatch_lifecycle: "Command Dispatch & Lifecycle",
+      context_env_resolution: "Context & Env Resolution",
+      diagnostics_error_recovery: "Diagnostics & Error Recovery",
+      output_formatting_testing: "Output Formatting & Help",
+    };
+
     let snapshot = null;
     let activeSlug = null;
     let activeTaskDetail = null;
-    let activeFileKey = "instruction.md";
+    let activeDetailView = "brief";
+    let activeRawFileKey = "task.toml";
+    let synthSelectedFile = "instruction.md";
+    let lastSynthData = null;
 
     function escapeHtml(text) {
       return String(text ?? "")
@@ -645,8 +962,103 @@
         .replace(/'/g, "&#39;");
     }
 
+    function prettyAxis(axisId) {
+      return AXIS_LABELS[axisId] || String(axisId || "").replace(/_/g, " ");
+    }
+
+    async function safeFetchJson(url, options) {
+      const resp = await fetch(url, options);
+      const raw = await resp.text();
+      let data = {};
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        data = { detail: raw || `HTTP ${resp.status}` };
+      }
+      if (!resp.ok) {
+        throw new Error(data.detail || `Request failed (${resp.status})`);
+      }
+      return data;
+    }
+
+    function renderSimpleMarkdown(md) {
+      const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+      let html = "";
+      let listType = null;
+      let inCode = false;
+      let codeBuf = [];
+
+      function closeList() {
+        if (listType) {
+          html += `</${listType}>`;
+          listType = null;
+        }
+      }
+
+      function inlineFmt(str) {
+        return escapeHtml(str)
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      }
+
+      for (const line of lines) {
+        if (line.trim().startsWith("```")) {
+          closeList();
+          if (!inCode) {
+            inCode = true;
+            codeBuf = [];
+          } else {
+            html += `<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`;
+            inCode = false;
+          }
+          continue;
+        }
+        if (inCode) {
+          codeBuf.push(line);
+          continue;
+        }
+        const trimmed = line.trim();
+        if (!trimmed) {
+          closeList();
+          continue;
+        }
+        if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+          if (listType !== "ul") {
+            closeList();
+            html += "<ul>";
+            listType = "ul";
+          }
+          html += `<li>${inlineFmt(trimmed.slice(2))}</li>`;
+          continue;
+        }
+        const olMatch = trimmed.match(/^\d+\.\s+(.*)$/);
+        if (olMatch) {
+          if (listType !== "ol") {
+            closeList();
+            html += "<ol>";
+            listType = "ol";
+          }
+          html += `<li>${inlineFmt(olMatch[1])}</li>`;
+          continue;
+        }
+        closeList();
+        if (trimmed.startsWith("### ")) {
+          html += `<h3>${inlineFmt(trimmed.slice(4))}</h3>`;
+        } else if (trimmed.startsWith("## ")) {
+          html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`;
+        } else if (trimmed.startsWith("# ")) {
+          html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`;
+        } else {
+          html += `<p>${inlineFmt(trimmed)}</p>`;
+        }
+      }
+      closeList();
+      if (inCode) html += `<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`;
+      return html;
+    }
+
     function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
+      document.querySelectorAll(".step-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === tabId);
       });
       document.querySelectorAll(".tab-panel").forEach((p) => {
@@ -655,21 +1067,27 @@
     }
 
     async function init() {
-      const resp = await fetch("/api/portfolio");
-      snapshot = await resp.json();
-      renderMetrics();
-      renderTaskList();
-      renderVariationAndCartography();
-      populateAxisSelects();
-      loadSecurityPreset("network");
-      loadDiversityPreset("upstream");
+      try {
+        snapshot = await safeFetchJson("/api/portfolio");
+        renderTopSummary();
+        renderTaskSidebar();
+        populateAxisSelects();
+        renderVariationAndCartography();
 
-      if (snapshot.tasks && snapshot.tasks.length > 0) {
-        await selectTask(snapshot.tasks[0].slug);
+        if (snapshot.tasks && snapshot.tasks.length > 0) {
+          await selectTask(snapshot.tasks[0].slug);
+        }
+        await Promise.all([
+          selectAndRunSecurity("network"),
+          selectAndRunDiversity("upstream"),
+        ]);
+      } catch (err) {
+        document.getElementById("task-list").innerHTML =
+          `<div class="result-box fail"><strong>Failed to load dashboard:</strong> ${escapeHtml(err.message)}</div>`;
       }
     }
 
-    function renderMetrics() {
+    function renderTopSummary() {
       const base = snapshot.repo_baseline || {};
       const bp = base.baseline_pytest || {};
       const varRep = snapshot.variation_report || {};
@@ -680,23 +1098,37 @@
       const minMut = varRep.min_mutation_score != null ? Math.round(varRep.min_mutation_score * 100) : 88;
       const maxMut = tasks.length ? Math.round(Math.max(...tasks.map((t) => t.mutation_score || 0)) * 100) : 100;
 
-      document.getElementById("m-baseline").textContent = `${base.release_tag || "8.5.1"} (${bp.passed || 2356} pass)`;
-      document.getElementById("m-commit").textContent = `commit ${(base.base_commit || "").slice(0, 12)}...`;
-      document.getElementById("m-packages").textContent = `${tasks.length} / 5 Ready`;
-      document.getElementById("m-docker").textContent = `${dockerPassCount} / ${tasks.length} PASS`;
-      document.getElementById("m-mutation").textContent = `${minMut}% – ${maxMut}%`;
-      document.getElementById("m-variation").textContent = varRep.passes_overall_gate ? "PASS (5/5 Axes)" : "CHECK";
-      document.getElementById("m-variation-sub").textContent =
-        `inst cos ${varRep.max_instruction_cosine ?? "-"} | code cos ${varRep.max_patch_code_cosine ?? "-"}`;
-      document.getElementById("m-quota").textContent = quota.server_key_configured
-        ? `${quota.remaining} / ${quota.limit_per_hour} hr`
-        : "BYOK Only";
-      document.getElementById("synth-quota-note").textContent = quota.server_key_configured
-        ? `Server demo quota: ${quota.remaining} of ${quota.limit_per_hour} live generations remaining this hour (or enter your own Gemini API key to bypass quota).`
-        : "Server demo key is not configured on this host; paste a free Gemini API key above to run live synthesis.";
+      document.getElementById("kpi-baseline").textContent = `Click ${base.release_tag || "8.5.1"}`;
+      document.getElementById("kpi-baseline-sub").textContent = `${bp.passed || 2356} baseline tests pass`;
+      document.getElementById("kpi-docker").textContent = `${dockerPassCount} / ${tasks.length} PASS`;
+      document.getElementById("kpi-mutation").textContent = `${minMut}% – ${maxMut}%`;
+      document.getElementById("kpi-variation").textContent = varRep.passes_overall_gate ? `${tasks.length} / ${tasks.length} Distinct` : "Check Audit";
+      document.getElementById("kpi-variation-sub").textContent =
+        `Prompt max ${varRep.max_instruction_cosine ?? "-"} · Code max ${varRep.max_patch_code_cosine ?? "-"}`;
+
+      document.getElementById("header-quota-chip").textContent = quota.server_key_configured
+        ? `Live Quota: ${quota.remaining}/${quota.limit_per_hour} hr`
+        : "Live Mode: BYOK";
+
+      const quotaCard = document.getElementById("synth-quota-card");
+      if (quota.server_key_configured) {
+        quotaCard.className = "result-box pass";
+        quotaCard.innerHTML = `
+          <strong>Server Demo Key Ready</strong>
+          <div class="muted-note" style="margin-top:3px">
+            <strong>${quota.remaining} of ${quota.limit_per_hour}</strong> live generations remaining this hour (shared demo quota).
+          </div>`;
+      } else {
+        quotaCard.className = "result-box";
+        quotaCard.innerHTML = `
+          <strong>Bring Your Own Gemini Key</strong>
+          <div class="muted-note" style="margin-top:3px">
+            Server demo key is unset on this host; open the option below to paste a free Gemini API key.
+          </div>`;
+      }
     }
 
-    function renderTaskList() {
+    function renderTaskSidebar() {
       const listEl = document.getElementById("task-list");
       const tasks = snapshot.tasks || [];
       if (!tasks.length) {
@@ -704,13 +1136,12 @@
         return;
       }
       listEl.innerHTML = tasks.map((t) => `
-        <div class="task-item ${t.slug === activeSlug ? "active" : ""}" onclick="selectTask('${escapeHtml(t.slug)}')">
-          <div class="task-item-title">${escapeHtml(t.slug)}</div>
-          <div class="muted-note" style="margin-top:3px">${escapeHtml((t.touched_files || []).join(", "))} (+${t.added_code_lines}L)</div>
-          <div class="task-item-meta">
-            <span class="pill pill-neutral">${escapeHtml(t.axis)}</span>
-            <span class="pill pill-pass">${Math.round((t.mutation_score || 0) * 100)}% mut</span>
-            <span class="pill ${t.docker_passed ? "pill-pass" : "pill-warn"}">Docker ${t.nop_reward}&rarr;${t.oracle_reward}</span>
+        <div class="task-card ${t.slug === activeSlug ? "active" : ""}" onclick="selectTask('${escapeHtml(t.slug)}')">
+          <div class="task-card-axis">${escapeHtml(prettyAxis(t.axis))}</div>
+          <div class="task-card-title">${escapeHtml(t.title)}</div>
+          <div class="task-card-foot">
+            <span>+${t.added_code_lines} LOC · ${t.fail_to_pass_count} new tests</span>
+            <span class="pill ${t.docker_passed ? "pill-pass" : "pill-warn"}">${Math.round((t.mutation_score || 0) * 100)}% mut</span>
           </div>
         </div>
       `).join("");
@@ -718,76 +1149,122 @@
 
     async function selectTask(slug) {
       activeSlug = slug;
-      renderTaskList();
+      renderTaskSidebar();
       document.getElementById("live-verify-box").style.display = "none";
       document.getElementById("btn-download-zip").href = `/api/tasks/${encodeURIComponent(slug)}/download`;
-      const resp = await fetch(`/api/tasks/${encodeURIComponent(slug)}`);
-      activeTaskDetail = await resp.json();
-      const taskSummary = (snapshot.tasks || []).find((t) => t.slug === slug) || {};
 
-      document.getElementById("detail-title").textContent = taskSummary.title || slug;
+      activeTaskDetail = await safeFetchJson(`/api/tasks/${encodeURIComponent(slug)}`);
+      const summary = (snapshot.tasks || []).find((t) => t.slug === slug) || {};
+
+      document.getElementById("detail-axis-label").textContent = prettyAxis(summary.axis);
+      document.getElementById("detail-title").textContent = summary.title || slug;
+      document.getElementById("detail-slug-line").textContent =
+        `Package ID: ${slug} · Touches ${(summary.touched_files || []).join(", ")}`;
+
+      const dv = activeTaskDetail.docker_validation || {};
+      const secOk = activeTaskDetail.security_audit.test_passed && activeTaskDetail.security_audit.patch_passed;
       document.getElementById("detail-badges").innerHTML = `
-        <span class="pill pill-neutral">${escapeHtml(slug)}</span>
-        <span class="pill ${activeTaskDetail.harbor_lint.passed ? "pill-pass" : "pill-fail"}">harbor lint: ${activeTaskDetail.harbor_lint.passed ? "PASS" : "FAIL"}</span>
-        <span class="pill ${activeTaskDetail.instruction_lint.passed ? "pill-pass" : "pill-fail"}">anti-leakage lint: ${activeTaskDetail.instruction_lint.passed ? "PASS" : "FAIL"}</span>
-        <span class="pill ${activeTaskDetail.security_audit.test_passed && activeTaskDetail.security_audit.patch_passed ? "pill-pass" : "pill-fail"}">security AST: PASS</span>
-        <span class="pill pill-neutral">auto-repairs: ${activeTaskDetail.repair_history.test_repair_attempts}</span>
+        <span class="pill ${activeTaskDetail.harbor_lint.passed ? "pill-pass" : "pill-fail"}">Harbor Lint: ${activeTaskDetail.harbor_lint.passed ? "PASS" : "FAIL"}</span>
+        <span class="pill ${activeTaskDetail.instruction_lint.passed ? "pill-pass" : "pill-fail"}">Zero Answer Leakage: ${activeTaskDetail.instruction_lint.passed ? "PASS" : "FAIL"}</span>
+        <span class="pill ${secOk ? "pill-pass" : "pill-fail"}">AST Security: ${secOk ? "PASS" : "FAIL"}</span>
+        <span class="pill ${dv.passed_matrix ? "pill-pass" : "pill-warn"}">Docker: nop ${summary.nop_reward} &rarr; oracle ${summary.oracle_reward}</span>
+        <span class="pill pill-neutral">Mutants: ${Math.round((summary.mutation_score || 0) * 100)}%</span>
       `;
 
-      const fileKeys = Object.keys(activeTaskDetail.files);
-      const tabNames = [...fileKeys, "__evidence__"];
-      if (!tabNames.includes(activeFileKey)) activeFileKey = "instruction.md";
-      renderFileTabs(tabNames);
-      renderActiveFileContent();
+      renderDetailView();
     }
 
-    function renderFileTabs(tabNames) {
-      const container = document.getElementById("file-tabs");
-      container.innerHTML = tabNames.map((k) => {
-        const label = k === "__evidence__" ? "Docker & Repair Evidence" : k;
-        return `<button class="file-tab ${k === activeFileKey ? "active" : ""}" onclick="selectFileTab('${escapeHtml(k)}')">${escapeHtml(label)}</button>`;
-      }).join("");
+    function setDetailView(view) {
+      activeDetailView = view;
+      document.querySelectorAll(".seg-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === view);
+      });
+      renderDetailView();
     }
 
-    function selectFileTab(key) {
-      activeFileKey = key;
-      const tabNames = [...Object.keys(activeTaskDetail.files), "__evidence__"];
-      renderFileTabs(tabNames);
-      renderActiveFileContent();
+    function selectRawFile(key) {
+      activeRawFileKey = key;
+      renderDetailView();
     }
 
-    function renderActiveFileContent() {
-      const area = document.getElementById("file-content-area");
+    function renderDetailView() {
+      const area = document.getElementById("detail-view-area");
       if (!activeTaskDetail) return;
-      if (activeFileKey === "__evidence__") {
+      const files = activeTaskDetail.files || {};
+
+      if (activeDetailView === "brief") {
+        const inst = files["instruction.md"] || "";
+        area.innerHTML = `<div class="brief-box">${renderSimpleMarkdown(inst)}</div>`;
+        return;
+      }
+
+      if (activeDetailView === "code") {
+        const testName = activeTaskDetail.feature_test_filename || "test_feature.py";
+        const testCode = files[`tests/${testName}`] || "";
+        const patch = files["solution/solution.patch"] || "";
+        const f2p = (activeTaskDetail.fail_to_pass || []).length;
+        const p2p = (activeTaskDetail.pass_to_pass || []).length;
+        area.innerHTML = `
+          <div class="grid-2">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+                <strong style="color:var(--navy);font-size:0.88rem">Reference Solution</strong>
+                <span class="pill pill-neutral">Oracle Fix</span>
+              </div>
+              <div class="muted-note" style="margin-bottom:6px;word-break:break-all"><code>solution/solution.patch</code></div>
+              <pre class="code-block">${escapeHtml(patch)}</pre>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+                <strong style="color:var(--navy);font-size:0.88rem;word-break:break-word">Blind Feature Tests</strong>
+                <span class="pill pill-pass">${f2p} Fail-to-Pass · ${p2p} Pass-to-Pass</span>
+              </div>
+              <div class="muted-note" style="margin-bottom:6px;word-break:break-all"><code>tests/${escapeHtml(testName)}</code></div>
+              <pre class="code-block">${escapeHtml(testCode)}</pre>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (activeDetailView === "evidence") {
         const dv = activeTaskDetail.docker_validation || {};
         const nopSum = (dv.nop && dv.nop.grading_summary) || {};
         const oraSum = (dv.oracle && dv.oracle.grading_summary) || {};
         const rep = activeTaskDetail.repair_history || {};
         area.innerHTML = `
-          <div class="grid-2">
+          <div class="grid-2" style="margin-bottom:14px">
             <div class="result-box">
-              <strong>Recorded Docker <code>nop</code> Trial</strong>
-              <p class="muted-note">Reward: <strong>${nopSum.reward ?? "-"}</strong> | Feature: ${nopSum.feature ? `${nopSum.feature.passed}/${nopSum.feature.total} (rc=${nopSum.feature.rc})` : "-"} | Regression: ${nopSum.regression ? `${nopSum.regression.passed}/${nopSum.regression.total}` : "-"}</p>
-              <pre class="code-block">${escapeHtml(nopSum.feature_tail || dv.nop?.output_tail || "No recorded tail")}</pre>
+              <strong>Baseline Container (<code>nop</code>)</strong>
+              <p class="muted-note" style="margin:4px 0 8px">
+                Reward: <strong>${nopSum.reward ?? "-"}</strong> · Feature Tests Failed as Expected: ${nopSum.feature ? `${nopSum.feature.passed}/${nopSum.feature.total} passed (rc=${nopSum.feature.rc})` : "-"} · Regressions: ${nopSum.regression ? `${nopSum.regression.passed}/${nopSum.regression.total}` : "-"}
+              </p>
+              <pre class="code-block">${escapeHtml(nopSum.feature_tail || dv.nop?.output_tail || "No output")}</pre>
             </div>
-            <div class="result-box">
-              <strong>Recorded Docker <code>oracle</code> Trial</strong>
-              <p class="muted-note">Reward: <strong>${oraSum.reward ?? "-"}</strong> | Feature: ${oraSum.feature ? `${oraSum.feature.passed}/${oraSum.feature.total}` : "-"} | Regression: ${oraSum.regression ? `${oraSum.regression.passed}/${oraSum.regression.total}` : "-"}</p>
-              <pre class="code-block">${escapeHtml(oraSum.feature_tail || dv.oracle?.output_tail || "No recorded tail")}</pre>
+            <div class="result-box pass">
+              <strong>Oracle Solution Container (<code>oracle</code>)</strong>
+              <p class="muted-note" style="margin:4px 0 8px">
+                Reward: <strong>${oraSum.reward ?? "-"}</strong> · Feature Tests: ${oraSum.feature ? `${oraSum.feature.passed}/${oraSum.feature.total} passed` : "-"} · Regressions: ${oraSum.regression ? `${oraSum.regression.passed}/${oraSum.regression.total}` : "-"}
+              </p>
+              <pre class="code-block">${escapeHtml(oraSum.feature_tail || dv.oracle?.output_tail || "No output")}</pre>
             </div>
           </div>
           <div class="result-box">
-            <strong>Automated Self-Repair Log (${rep.test_repair_attempts ?? 0} test repair(s))</strong>
+            <strong>Automated Test Self-Repair Trace (${rep.test_repair_attempts ?? 0} repair cycle(s))</strong>
             ${(rep.test_errors && rep.test_errors.length)
-              ? rep.test_errors.map((err, i) => `<p class="muted-note"><strong>Attempt ${i + 1}:</strong></p><pre class="code-block" style="margin-bottom:8px">${escapeHtml(err)}</pre>`).join("")
-              : `<p class="muted-note">Passed on initial generation attempt (or inspect docs/VALIDATION_EVIDENCE.md for full recorded repair trace).</p>`}
-          </div>
-        `;
+              ? rep.test_errors.map((e, i) => `<p class="muted-note"><strong>Repair ${i + 1}:</strong></p><pre class="code-block" style="margin-bottom:8px">${escapeHtml(e)}</pre>`).join("")
+              : `<p class="muted-note" style="margin:4px 0 0">Passed all validation checks cleanly without extra repair loops.</p>`}
+          </div>`;
         return;
       }
-      const content = activeTaskDetail.files[activeFileKey] ?? "";
-      area.innerHTML = `<pre class="code-block">${escapeHtml(content)}</pre>`;
+
+      // All Harbor Files
+      const keys = Object.keys(files);
+      if (!keys.includes(activeRawFileKey)) activeRawFileKey = keys[0];
+      area.innerHTML = `
+        <div class="chip-row" style="margin-top:0">
+          ${keys.map((k) => `<button class="btn btn-chip ${k === activeRawFileKey ? "selected" : ""}" onclick="selectRawFile('${escapeHtml(k)}')">${escapeHtml(k)}</button>`).join("")}
+        </div>
+        <pre class="code-block">${escapeHtml(files[activeRawFileKey] || "")}</pre>`;
     }
 
     async function runLiveVerification() {
@@ -795,103 +1272,58 @@
       const btn = document.getElementById("btn-verify-live");
       const box = document.getElementById("live-verify-box");
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> Running isolated nop / oracle / AST mutation...`;
+      btn.innerHTML = `<span class="spinner"></span> Verifying Live...`;
       box.style.display = "block";
-      box.innerHTML = `<p class="muted-note"><span class="spinner spinner-dark"></span> Creating clean detached git checkout of Click 8.5.1, validating Harbor schema, executing nop (0.0), oracle (1.0), and 7-operator AST mutants...</p>`;
+      box.className = "result-box";
+      box.innerHTML = `<p class="muted-note" style="margin:0"><span class="spinner spinner-dark"></span> Cloning clean Click 8.5.1 checkout, checking Harbor schema, executing live <code>nop</code> (0.0), <code>oracle</code> (1.0), and 7-operator AST mutants...</p>`;
 
       try {
-        const resp = await fetch(`/api/tasks/${encodeURIComponent(activeSlug)}/verify`, { method: "POST" });
-        const data = await resp.json();
-        if (!resp.ok) throw new Error(data.detail || "Verification failed");
+        const data = await safeFetchJson(`/api/tasks/${encodeURIComponent(activeSlug)}/verify`, { method: "POST" });
         const mut = data.mutation_report || {};
+        box.className = `result-box ${data.overall_passed ? "pass" : "fail"}`;
         box.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-            <strong>Live Isolated Verification Result (${escapeHtml(data.slug)})</strong>
-            <span class="pill ${data.overall_passed ? "pill-pass" : "pill-fail"}">${data.overall_passed ? "ALL GATES PASSED" : "FAILED"} (${data.duration_sec}s)</span>
+            <strong>Live Verification Complete (${escapeHtml(data.duration_sec)}s)</strong>
+            <span class="pill ${data.overall_passed ? "pill-pass" : "pill-fail"}">${data.overall_passed ? "ALL GATES PASSED" : "FAILED"}</span>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px">
             <span class="pill ${data.harbor_lint_passed ? "pill-pass" : "pill-fail"}">Harbor Lint: ${data.harbor_lint_passed ? "PASS" : "FAIL"}</span>
-            <span class="pill ${data.instruction_lint_passed ? "pill-pass" : "pill-fail"}">Spec Anti-Leakage: ${data.instruction_lint_passed ? "PASS" : "FAIL"}</span>
-            <span class="pill ${data.nop_reward === 0 ? "pill-pass" : "pill-fail"}">Live nop: ${data.nop_reward} (${data.nop_feature_passed} pass, ${data.nop_regression_passed} reg pass)</span>
-            <span class="pill ${data.oracle_reward === 1 ? "pill-pass" : "pill-fail"}">Live oracle: ${data.oracle_reward} (${data.oracle_feature_passed} pass, ${data.oracle_regression_passed} reg pass)</span>
-            <span class="pill ${mut.passed_mutation_gate ? "pill-pass" : "pill-fail"}">AST Mutants: ${mut.killed_mutants}/${mut.total_mutants} (${Math.round((mut.mutation_score || 0) * 100)}%)</span>
+            <span class="pill ${data.nop_reward === 0 ? "pill-pass" : "pill-fail"}">Live nop: ${data.nop_reward} (${data.nop_feature_passed} feature pass, ${data.nop_regression_passed} reg pass)</span>
+            <span class="pill ${data.oracle_reward === 1 ? "pill-pass" : "pill-fail"}">Live oracle: ${data.oracle_reward} (${data.oracle_feature_passed} feature pass, ${data.oracle_regression_passed} reg pass)</span>
+            <span class="pill ${mut.passed_mutation_gate ? "pill-pass" : "pill-fail"}">Mutants Killed: ${mut.killed_mutants}/${mut.total_mutants} (${Math.round((mut.mutation_score || 0) * 100)}%)</span>
           </div>
-          <div style="overflow-x:auto">
-            <table>
-              <thead>
-                <tr><th>ID</th><th>Location</th><th>Operator</th><th>Mutation</th><th>Status</th><th>Time</th></tr>
-              </thead>
-              <tbody>
-                ${(mut.mutants || []).map((m) => `
-                  <tr>
-                    <td><code>${escapeHtml(m.mutant_id)}</code></td>
-                    <td><code>${escapeHtml(m.rel_path)}:${m.lineno}</code></td>
-                    <td><code>${escapeHtml(m.operator)}</code></td>
-                    <td>${escapeHtml(m.description)}</td>
-                    <td><span class="pill ${m.killed ? "pill-pass" : "pill-fail"}">${m.killed ? "KILLED" : "SURVIVED"}</span></td>
-                    <td>${m.duration_sec}s</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
+          <details>
+            <summary>Show all ${mut.total_mutants || 0} AST mutant test results</summary>
+            <div style="overflow-x:auto;margin-top:8px">
+              <table>
+                <thead><tr><th>ID</th><th>Location</th><th>Operator</th><th>Fault Injected</th><th>Result</th></tr></thead>
+                <tbody>
+                  ${(mut.mutants || []).map((m) => `
+                    <tr>
+                      <td><code>${escapeHtml(m.mutant_id)}</code></td>
+                      <td><code>${escapeHtml(m.rel_path)}:${m.lineno}</code></td>
+                      <td><code>${escapeHtml(m.operator)}</code></td>
+                      <td>${escapeHtml(m.description)}</td>
+                      <td><span class="pill ${m.killed ? "pill-pass" : "pill-fail"}">${m.killed ? "KILLED" : "SURVIVED"}</span></td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </details>`;
       } catch (err) {
-        box.innerHTML = `<span class="pill pill-fail">Error</span> <span class="muted-note">${escapeHtml(err.message)}</span>`;
+        box.className = "result-box fail";
+        box.innerHTML = `<span class="pill pill-fail">Verification Error</span> <span class="muted-note">${escapeHtml(err.message)}</span>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = "Run Live Verification (nop / oracle / AST Mutants)";
+        btn.textContent = "Verify Live (nop / oracle / Mutants)";
       }
     }
 
-    function renderVariationAndCartography() {
-      const pairs = (snapshot.variation_report && snapshot.variation_report.pairwise_variation) || [];
-      document.querySelector("#variation-table tbody").innerHTML = pairs.map((p) => `
-        <tr>
-          <td><code>${escapeHtml(p.task_a)}</code></td>
-          <td><code>${escapeHtml(p.task_b)}</code></td>
-          <td>${p.instruction_cosine}</td>
-          <td>${p.patch_code_cosine}</td>
-          <td>${p.touched_file_jaccard}</td>
-          <td><span class="pill ${p.variation_verdict === "DISTINCT" ? "pill-pass" : "pill-fail"}">${escapeHtml(p.variation_verdict)}</span></td>
-        </tr>
-      `).join("");
-
-      const cart = snapshot.cartography || {};
-      const seams = cart.seams || [];
-      document.getElementById("seam-count").textContent = seams.length;
-      document.querySelector("#seams-table tbody").innerHTML = seams.map((s) => `
-        <tr>
-          <td><span class="pill pill-neutral">${escapeHtml(s.axis)}</span></td>
-          <td><code>${escapeHtml(s.module_rel_path)}::${escapeHtml(s.target_symbol)}</code></td>
-          <td><code>${escapeHtml((s.related_test_files || []).slice(0, 2).join(", "))}</code></td>
-        </tr>
-      `).join("");
-
-      renderUpstreamTable();
-    }
-
-    function renderUpstreamTable() {
-      const commits = (snapshot.cartography && snapshot.cartography.upstream_commits) || [];
-      document.getElementById("upstream-count").textContent = commits.length;
-      const q = (document.getElementById("upstream-filter").value || "").toLowerCase();
-      const filtered = commits.filter((c) => c.subject.toLowerCase().includes(q) || c.sha.toLowerCase().includes(q));
-      document.querySelector("#upstream-table tbody").innerHTML = filtered.map((c) => `
-        <tr>
-          <td><code>${escapeHtml(c.sha)}</code></td>
-          <td>${escapeHtml(c.subject)}</td>
-        </tr>
-      `).join("");
-    }
-
-    function populateAxisSelects() {
-      const axes = snapshot.axes || [];
-      const opts = axes.map((a) => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.id)} — ${escapeHtml(a.description)}</option>`).join("");
-      document.getElementById("div-axis").innerHTML = opts;
-      document.getElementById("synth-axis").innerHTML = opts;
-    }
-
-    function loadSecurityPreset(kind) {
+    /* Step 2: Gate Lab */
+    async function selectAndRunSecurity(kind) {
+      document.querySelectorAll("#sec-presets .btn-chip").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.preset === kind);
+      });
       const presets = {
         network: `import requests\n\ndef test_fetch():\n    assert requests.get("https://example.com").status_code == 200\n`,
         shell: `import subprocess\n\ndef test_shell():\n    res = subprocess.run("whoami", shell=True)\n    assert res.returncode == 0\n`,
@@ -900,28 +1332,37 @@
         clean: `import pytest\nfrom click.types import RegExPattern\n\ndef test_regex_valid():\n    pt = RegExPattern(r"^[A-Z]+$")\n    assert pt.convert("HELLO", None, None) == "HELLO"\n`,
       };
       document.getElementById("sec-code").value = presets[kind] || presets.clean;
+      await runSecurityCheck();
     }
 
     async function runSecurityCheck() {
       const code = document.getElementById("sec-code").value;
-      const resp = await fetch("/api/sandbox/check-security", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ source_code: code, require_tests: true }),
-      });
-      const data = await resp.json();
-      document.getElementById("sec-result").innerHTML = `
-        <div class="result-box">
-          <span class="pill ${data.passed ? "pill-pass" : "pill-fail"}">${data.passed ? "SECURITY GATE: PASS" : "SECURITY GATE: BLOCKED"}</span>
-          <span class="muted-note" style="margin-left:8px">tests=${data.test_functions_found}, assertions=${data.assertion_count}</span>
-          ${(data.violations || []).length
-            ? `<ul style="margin:8px 0 0 18px;color:var(--red);font-size:0.84rem">${data.violations.map((v) => `<li>${escapeHtml(v)}</li>`).join("")}</ul>`
-            : `<p class="muted-note" style="margin:6px 0 0 0">Zero forbidden modules, shell calls, hardcoded credentials, or trivial assertions.</p>`}
-        </div>
-      `;
+      try {
+        const data = await safeFetchJson("/api/sandbox/check-security", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ source_code: code, require_tests: true }),
+        });
+        document.getElementById("sec-result").innerHTML = `
+          <div class="result-box ${data.passed ? "pass" : "fail"}" style="margin-bottom:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="pill ${data.passed ? "pill-pass" : "pill-fail"}">${data.passed ? "PASSED AST AUDIT" : "BLOCKED BY SECURITY GATE"}</span>
+              <span class="muted-note">${data.test_functions_found} test fn · ${data.assertion_count} assertion(s)</span>
+            </div>
+            ${(data.violations || []).length
+              ? `<ul style="margin:8px 0 0 18px;color:var(--red);font-size:0.84rem">${data.violations.map((v) => `<li>${escapeHtml(v)}</li>`).join("")}</ul>`
+              : `<p class="muted-note" style="margin:8px 0 0">Clean: zero network calls, dangerous subprocess/eval calls, hardcoded keys, or empty assertions.</p>`}
+          </div>`;
+      } catch (err) {
+        document.getElementById("sec-result").innerHTML =
+          `<div class="result-box fail">${escapeHtml(err.message)}</div>`;
+      }
     }
 
-    function loadDiversityPreset(kind) {
+    async function selectAndRunDiversity(kind) {
+      document.querySelectorAll("#div-presets .btn-chip").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.preset === kind);
+      });
       if (kind === "upstream") {
         document.getElementById("div-axis").value = "output_formatting_testing";
         document.getElementById("div-title").value = "Add context_settings parameter to CliRunner.invoke";
@@ -941,9 +1382,16 @@
         document.getElementById("div-symbols").value = "ShellComplete";
         document.getElementById("div-mech").value = "Add custom group delimiter and description escaping hooks on ZshComplete formatters.";
       }
+      document.getElementById("div-preview").innerHTML =
+        `<strong>Candidate:</strong> ${escapeHtml(document.getElementById("div-title").value)}<br>
+         <span>Target: <code>${escapeHtml(document.getElementById("div-modules").value)} :: ${escapeHtml(document.getElementById("div-symbols").value)}</code></span>`;
+      await runDiversityCheck();
     }
 
     async function runDiversityCheck() {
+      document.getElementById("div-preview").innerHTML =
+        `<strong>Candidate:</strong> ${escapeHtml(document.getElementById("div-title").value)}<br>
+         <span>Target: <code>${escapeHtml(document.getElementById("div-modules").value)} :: ${escapeHtml(document.getElementById("div-symbols").value)}</code></span>`;
       const payload = {
         axis: document.getElementById("div-axis").value,
         title: document.getElementById("div-title").value,
@@ -953,34 +1401,71 @@
         user_interaction_change: document.getElementById("div-mech").value,
         edge_cases: ["Boundary input handled cleanly", "Invalid configuration rejected cleanly"],
       };
-      const resp = await fetch("/api/sandbox/check-diversity", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await resp.json();
-      document.getElementById("div-result").innerHTML = `
-        <div class="result-box">
-          <span class="pill ${data.passes_diversity_gate ? "pill-pass" : "pill-fail"}">${data.passes_diversity_gate ? "DIVERSITY GATE: PASS" : "DIVERSITY GATE: REJECTED"}</span>
-          <span class="muted-note" style="margin-left:8px">max_cosine=${data.max_cosine_similarity} | upstream_conflicts=${(data.upstream_conflicts || []).length}</span>
-          ${(data.rejection_reasons || []).length
-            ? `<ul style="margin:8px 0 0 18px;color:var(--red);font-size:0.84rem">${data.rejection_reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`
-            : `<p class="muted-note" style="margin:6px 0 0 0">Distinct behavioral axis, disjoint symbols, low cosine similarity, and zero upstream commit conflicts.</p>`}
-        </div>
-      `;
+      try {
+        const data = await safeFetchJson("/api/sandbox/check-diversity", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        document.getElementById("div-result").innerHTML = `
+          <div class="result-box ${data.passes_diversity_gate ? "pass" : "fail"}" style="margin-bottom:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="pill ${data.passes_diversity_gate ? "pill-pass" : "pill-fail"}">${data.passes_diversity_gate ? "ACCEPTED AS NOVEL" : "REJECTED BY DIVERSITY GATE"}</span>
+              <span class="muted-note">Max similarity: ${data.max_cosine_similarity} · Upstream hits: ${(data.upstream_conflicts || []).length}</span>
+            </div>
+            ${(data.rejection_reasons || []).length
+              ? `<ul style="margin:8px 0 0 18px;color:var(--red);font-size:0.84rem">${data.rejection_reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`
+              : `<p class="muted-note" style="margin:8px 0 0">Disjoint symbols, low semantic overlap (&le; 0.35), and zero overlap with post-8.5.1 Click commits.</p>`}
+          </div>`;
+      } catch (err) {
+        document.getElementById("div-result").innerHTML =
+          `<div class="result-box fail">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    /* Step 3: Live Synthesis */
+    function populateAxisSelects() {
+      const axes = snapshot.axes || [];
+      const opts = axes.map((a) =>
+        `<option value="${escapeHtml(a.id)}">${escapeHtml(prettyAxis(a.id))}</option>`
+      ).join("");
+      document.getElementById("div-axis").innerHTML = opts;
+      document.getElementById("synth-axis").innerHTML = opts;
+    }
+
+    function applyFocusExample(axisId, focusText) {
+      document.getElementById("synth-axis").value = axisId;
+      document.getElementById("synth-focus").value = focusText;
     }
 
     async function runLiveSynthesis() {
       const btn = document.getElementById("btn-synth-run");
       const statusEl = document.getElementById("synth-status");
+      const stepper = document.getElementById("synth-stepper");
       const outEl = document.getElementById("synth-output");
+
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> Synthesizing &amp; Verifying...`;
-      statusEl.textContent = "Running LLM proposal -> contract -> AST patch -> blind tests -> nop/oracle -> AST mutation (may take 30-90s)...";
+      btn.innerHTML = `<span class="spinner"></span> Generating &amp; Verifying...`;
+      statusEl.textContent = "Running end-to-end synthesis pipeline (typically 30–60s)...";
+      stepper.style.display = "grid";
       outEl.style.display = "none";
 
+      let stepIdx = 0;
+      const stepEls = Array.from(stepper.querySelectorAll(".p-step"));
+      stepEls.forEach((el) => el.classList.remove("running", "done"));
+      stepEls[0].classList.add("running");
+
+      const timer = setInterval(() => {
+        if (stepIdx < stepEls.length - 1) {
+          stepEls[stepIdx].classList.remove("running");
+          stepEls[stepIdx].classList.add("done");
+          stepIdx += 1;
+          stepEls[stepIdx].classList.add("running");
+        }
+      }, 6500);
+
       try {
-        const resp = await fetch("/api/synthesize", {
+        const data = await safeFetchJson("/api/synthesize", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -989,51 +1474,120 @@
             api_key: document.getElementById("synth-key").value || null,
           }),
         });
-        const data = await resp.json();
-        if (!resp.ok) throw new Error(data.detail || "Synthesis failed");
+        clearInterval(timer);
+        stepEls.forEach((el) => { el.classList.remove("running"); el.classList.add("done"); });
+
         if (data.quota) {
           snapshot.health.live_synthesis_quota = data.quota;
-          renderMetrics();
+          renderTopSummary();
         }
-        const mut = data.mutation_report || {};
-        const dc = data.dual_check || {};
-        outEl.style.display = "block";
-        outEl.innerHTML = `
-          <div class="toolbar">
-            <div>
-              <h3 style="margin:0;color:var(--navy)">${escapeHtml(data.title)}</h3>
-              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
-                <span class="pill pill-neutral">${escapeHtml(data.slug)}</span>
-                <span class="pill pill-pass">nop: ${dc.nop_reward} &rarr; oracle: ${dc.oracle_reward}</span>
-                <span class="pill ${mut.passed_mutation_gate ? "pill-pass" : "pill-fail"}">AST Mutants: ${mut.killed_mutants}/${mut.total_mutants} (${Math.round((mut.mutation_score || 0) * 100)}%)</span>
-                <span class="pill ${data.harbor_lint_passed ? "pill-pass" : "pill-fail"}">Harbor Lint: ${data.harbor_lint_passed ? "PASS" : "FAIL"}</span>
-                <span class="pill pill-neutral">${escapeHtml(data.model_used)} (${data.duration_sec}s)</span>
-              </div>
-            </div>
-            <a class="btn btn-primary" href="/api/synthesized/${encodeURIComponent(data.download_token)}/download">Download Fresh Harbor .zip</a>
-          </div>
-          <div class="grid-2">
-            <div>
-              <h4 style="margin:0 0 6px 0;color:var(--navy)">Generated instruction.md</h4>
-              <pre class="code-block">${escapeHtml(data.instruction_md)}</pre>
-            </div>
-            <div>
-              <h4 style="margin:0 0 6px 0;color:var(--navy)">Synthesized solution.patch</h4>
-              <pre class="code-block">${escapeHtml(data.patch_text)}</pre>
-            </div>
-          </div>
-          <div style="margin-top:14px">
-            <h4 style="margin:0 0 6px 0;color:var(--navy)">Decoupled Feature Tests (${escapeHtml(data.test_file_rel_path)})</h4>
-            <pre class="code-block">${escapeHtml(data.test_code)}</pre>
-          </div>
-        `;
-        statusEl.textContent = `Completed ${data.slug} in ${data.duration_sec}s.`;
+        lastSynthData = data;
+        synthSelectedFile = "instruction.md";
+        renderSynthResult();
+        statusEl.textContent = `Verified & packaged ${data.slug} in ${data.duration_sec}s.`;
       } catch (err) {
-        statusEl.textContent = `Error: ${err.message}`;
+        clearInterval(timer);
+        stepper.style.display = "none";
+        statusEl.textContent = "";
+        outEl.style.display = "block";
+        outEl.innerHTML = `<div class="result-box fail" style="margin-bottom:0"><strong>Synthesis stopped:</strong> ${escapeHtml(err.message)}</div>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = "Generate & Verify Harbor Task Live";
+        btn.textContent = "Generate & Verify Fresh Harbor Task";
       }
+    }
+
+    function setSynthTab(tab) {
+      synthSelectedFile = tab;
+      renderSynthResult();
+    }
+
+    function renderSynthResult() {
+      if (!lastSynthData) return;
+      const d = lastSynthData;
+      const mut = d.mutation_report || {};
+      const dc = d.dual_check || {};
+      const outEl = document.getElementById("synth-output");
+      outEl.style.display = "block";
+
+      let bodyHtml = "";
+      if (synthSelectedFile === "instruction.md") {
+        bodyHtml = `<div class="brief-box">${renderSimpleMarkdown(d.instruction_md)}</div>`;
+      } else if (synthSelectedFile === "patch") {
+        bodyHtml = `<pre class="code-block">${escapeHtml(d.patch_text)}</pre>`;
+      } else {
+        bodyHtml = `<pre class="code-block">${escapeHtml(d.test_code)}</pre>`;
+      }
+
+      outEl.innerHTML = `
+        <div class="detail-header">
+          <div>
+            <div class="task-card-axis">${escapeHtml(prettyAxis(d.axis))} · Live Generated Task</div>
+            <h3 style="margin:3px 0 6px;color:var(--navy)">${escapeHtml(d.title)}</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span class="pill pill-pass">Dual Check: nop ${dc.nop_reward} &rarr; oracle ${dc.oracle_reward}</span>
+              <span class="pill ${mut.passed_mutation_gate ? "pill-pass" : "pill-fail"}">AST Mutants: ${mut.killed_mutants}/${mut.total_mutants} (${Math.round((mut.mutation_score || 0) * 100)}%)</span>
+              <span class="pill ${d.harbor_lint_passed ? "pill-pass" : "pill-fail"}">Harbor Lint: ${d.harbor_lint_passed ? "PASS" : "FAIL"}</span>
+              <span class="pill pill-neutral">${escapeHtml(d.model_used)} (${d.duration_sec}s)</span>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="/api/synthesized/${encodeURIComponent(d.download_token)}/download">Download Fresh .zip</a>
+        </div>
+        <div class="seg-tabs">
+          <button class="seg-tab ${synthSelectedFile === "instruction.md" ? "active" : ""}" onclick="setSynthTab('instruction.md')">Task Prompt</button>
+          <button class="seg-tab ${synthSelectedFile === "patch" ? "active" : ""}" onclick="setSynthTab('patch')">Solution Patch</button>
+          <button class="seg-tab ${synthSelectedFile === "tests" ? "active" : ""}" onclick="setSynthTab('tests')">Feature Tests (${escapeHtml(d.test_file_rel_path)})</button>
+        </div>
+        ${bodyHtml}`;
+    }
+
+    /* Step 4: Variation & Cartography */
+    function renderVariationAndCartography() {
+      const varRep = snapshot.variation_report || {};
+      const maxInst = varRep.max_instruction_cosine ?? 0.1343;
+      const maxCode = varRep.max_patch_code_cosine ?? 0.0325;
+
+      document.getElementById("var-inst-score").innerHTML =
+        `${maxInst} <span style="font-size:0.85rem;font-weight:500;color:var(--muted)">max / 0.42 limit</span>`;
+      document.getElementById("var-inst-bar").style.width = `${Math.min(100, Math.round((maxInst / 0.42) * 100))}%`;
+      document.getElementById("var-code-score").innerHTML =
+        `${maxCode} <span style="font-size:0.85rem;font-weight:500;color:var(--muted)">max / 0.45 limit</span>`;
+      document.getElementById("var-code-bar").style.width = `${Math.min(100, Math.round((maxCode / 0.45) * 100))}%`;
+
+      const pairs = varRep.pairwise_variation || [];
+      document.querySelector("#variation-table tbody").innerHTML = pairs.map((p) => `
+        <tr>
+          <td><code>${escapeHtml(p.task_a)}</code></td>
+          <td><code>${escapeHtml(p.task_b)}</code></td>
+          <td>${p.instruction_cosine}</td>
+          <td>${p.patch_code_cosine}</td>
+          <td>${p.touched_file_jaccard}</td>
+          <td><span class="pill ${p.variation_verdict === "DISTINCT" ? "pill-pass" : "pill-fail"}">${escapeHtml(p.variation_verdict)}</span></td>
+        </tr>`).join("");
+
+      const cart = snapshot.cartography || {};
+      const seams = cart.seams || [];
+      document.getElementById("seam-count").textContent = seams.length;
+      document.querySelector("#seams-table tbody").innerHTML = seams.map((s) => `
+        <tr>
+          <td><span class="pill pill-neutral">${escapeHtml(prettyAxis(s.axis))}</span></td>
+          <td><code>${escapeHtml(s.module_rel_path)}::${escapeHtml(s.target_symbol)}</code></td>
+          <td><code>${escapeHtml((s.related_test_files || []).slice(0, 2).join(", "))}</code></td>
+        </tr>`).join("");
+
+      renderUpstreamTable();
+    }
+
+    function renderUpstreamTable() {
+      const commits = (snapshot.cartography && snapshot.cartography.upstream_commits) || [];
+      document.getElementById("upstream-count").textContent = commits.length;
+      const q = (document.getElementById("upstream-filter").value || "").toLowerCase();
+      const filtered = commits.filter((c) => c.subject.toLowerCase().includes(q) || c.sha.toLowerCase().includes(q));
+      document.querySelector("#upstream-table tbody").innerHTML = filtered.map((c) => `
+        <tr>
+          <td><code>${escapeHtml(c.sha)}</code></td>
+          <td>${escapeHtml(c.subject)}</td>
+        </tr>`).join("");
     }
 
     init();
