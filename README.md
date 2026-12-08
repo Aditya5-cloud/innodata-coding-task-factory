@@ -1,4 +1,3 @@
-
 # TaskFactory — Automated Coding Benchmark Task Factory (`pallets/click`)
 
 > **Innodata Frontier AI Hackathon 2026 — Track 1 (`Coding Task Factory`)**  
@@ -148,12 +147,12 @@ foreach ($d in Get-ChildItem -Directory outputs\tasks) { .venv\Scripts\harbor.ex
 .venv\Scripts\taskfactory.exe verify-harbor        # Docker nop (0.0) & oracle (1.0) matrix validation
 ```
 
-### 5. Launch the Interactive Web Prototype (or Deploy to Hugging Face Spaces)
+### 5. Launch the Interactive Web Prototype (Local or Render Docker)
 ```powershell
 # Launch local web UI + REST API (/docs) on http://localhost:7860
 .venv\Scripts\taskfactory.exe serve --port 7860
 ```
-- **Hugging Face Spaces (Docker SDK):** Ready out of the box via root [Dockerfile](Dockerfile) (`USER 1000`, `app_port: 7860`, pre-warmed `pallets/click @ 8.5.1` cache + `cartography.json`) and YAML frontmatter at the top of this `README.md`. Configure `GEMINI_API_KEY` (and optional `TASKFACTORY_DEMO_MAX_LIVE_RUNS=5`) in Space Secrets; evaluators can also test with their own key (BYOK).
+- **Render Docker Deployment:** Ready out of the box via root [Dockerfile](Dockerfile) (`USER 1000`, binds `$PORT` / `7860`, pre-warmed `pallets/click @ 8.5.1` cache + `cartography.json`). Configure `GEMINI_API_KEY` (and optional `TASKFACTORY_DEMO_MAX_LIVE_RUNS`) in Render **Environment Variables**; evaluators can also test with their own key (BYOK).
 
 ### 6. Run Automated Unit & Offline Integration Tests
 ```powershell
@@ -211,7 +210,7 @@ In accordance with Innodata Hackathon documentation rules:
 │   ├── pipeline_execution_report.json
 │   ├── variation_quality_report.json
 │   └── variation_quality_report.md
-├── Dockerfile                  # Hugging Face Spaces Docker SDK container (UID 1000, port 7860)
+├── Dockerfile                  # Production Render Docker container (UID 1000, $PORT / 7860)
 ├── .dockerignore               # Excludes .env, .venv, local worktrees, and temp logs
 ├── .env.example                # Zero-secret environment configuration template
 ├── .gitignore                  # Excludes .env, .venv/, workspaces/, jobs/; keeps outputs/ inspectable
