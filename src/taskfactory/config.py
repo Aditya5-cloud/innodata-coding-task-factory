@@ -54,6 +54,9 @@ class FactoryConfig(BaseModel):
     llm_model: str = Field(default="gemini/gemini-3.5-flash-lite")
     ollama_host: str = Field(default="http://localhost:11434")
     ollama_model: str = Field(default="ollama/qwen2.5-coder:3b")
+    custom_worktrees_dir: Path | None = Field(default=None, exclude=True)
+    custom_repo_cache_dir: Path | None = Field(default=None, exclude=True)
+    custom_repo_venv_dir: Path | None = Field(default=None, exclude=True)
 
     @property
     def workspaces_dir(self) -> Path:
@@ -61,15 +64,15 @@ class FactoryConfig(BaseModel):
 
     @property
     def repo_cache_dir(self) -> Path:
-        return self.workspaces_dir / "cache" / "click"
+        return self.custom_repo_cache_dir or (self.workspaces_dir / "cache" / "click")
 
     @property
     def repo_venv_dir(self) -> Path:
-        return self.workspaces_dir / "cache" / ".venv-click"
+        return self.custom_repo_venv_dir or (self.workspaces_dir / "cache" / ".venv-click")
 
     @property
     def worktrees_dir(self) -> Path:
-        return self.workspaces_dir / "worktrees"
+        return self.custom_worktrees_dir or (self.workspaces_dir / "worktrees")
 
     @property
     def outputs_dir(self) -> Path:
@@ -142,9 +145,12 @@ def build_sanitized_env(
         if not _is_sensitive_env_var(key)
     }
     # Prevent Python from importing user-site packages or writing bytecode caches
-    # into shared source trees during verification runs.
+    # into shared source trees during verification runs, and force UTF-8 I/O so
+    # tools like Harbor/Rich never fail on Windows cp1252 consoles.
     sanitized["PYTHONDONTWRITEBYTECODE"] = "1"
     sanitized["PYTHONNOUSERSITE"] = "1"
+    sanitized["PYTHONIOENCODING"] = "utf-8"
+    sanitized["PYTHONUTF8"] = "1"
     if extra_env:
         sanitized.update(extra_env)
     return sanitized

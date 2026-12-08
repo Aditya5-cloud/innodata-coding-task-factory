@@ -1,3 +1,13 @@
+---
+title: TaskFactory — Innodata Track 1
+emoji: 🏭
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+short_description: Contract-first Coding Task Factory (Harbor 0.25.0)
+---
+
 # TaskFactory — Automated Coding Benchmark Task Factory (`pallets/click`)
 
 > **Innodata Frontier AI Hackathon 2026 — Track 1 (`Coding Task Factory`)**  
@@ -14,7 +24,7 @@
 | **Live Docker Harbor Validation** | **5 / 5 PASS** (`nop = 0.0`, `oracle = 1.0` across 10 trials) | [outputs/harbor_validation_report.json](outputs/harbor_validation_report.json) |
 | **AST Mutation Testing (`>= 80%`)** | **4 tasks at `88%` (`0.875`), 1 task at `100%` (`1.0`)** | [docs/VALIDATION_EVIDENCE.md](docs/VALIDATION_EVIDENCE.md) |
 | **Realized Portfolio Variation Audit** | **PASS** — `5/5` axes, max instruction cos `0.1343`, max code cos `0.0325` | [outputs/variation_quality_report.md](outputs/variation_quality_report.md) |
-| **Automated Pipeline Test Suite** | **`23 passed`** (`0` failed, `0` skipped) via `pytest -v` | [tests/](tests) |
+| **Automated Pipeline Test Suite** | **`27 passed`** (`0` failed, `0` skipped) via `pytest -v` | [tests/](tests) |
 | **LLM & Execution Budget** | **`$0` Free Tier** (`gemini/gemini-3.5-flash-lite` + local Docker) | [.env.example](.env.example) |
 
 ---
@@ -147,7 +157,14 @@ foreach ($d in Get-ChildItem -Directory outputs\tasks) { .venv\Scripts\harbor.ex
 .venv\Scripts\taskfactory.exe verify-harbor        # Docker nop (0.0) & oracle (1.0) matrix validation
 ```
 
-### 5. Run Automated Unit & Offline Integration Tests (`23` tests)
+### 5. Launch the Interactive Web Prototype (or Deploy to Hugging Face Spaces)
+```powershell
+# Launch local web UI + REST API (/docs) on http://localhost:7860
+.venv\Scripts\taskfactory.exe serve --port 7860
+```
+- **Hugging Face Spaces (Docker SDK):** Ready out of the box via root [Dockerfile](Dockerfile) (`USER 1000`, `app_port: 7860`, pre-warmed `pallets/click @ 8.5.1` cache + `cartography.json`) and YAML frontmatter at the top of this `README.md`. Configure `GEMINI_API_KEY` (and optional `TASKFACTORY_DEMO_MAX_LIVE_RUNS=5`) in Space Secrets; evaluators can also test with their own key (BYOK).
+
+### 6. Run Automated Unit & Offline Integration Tests
 ```powershell
 .venv\Scripts\python.exe -m pytest -v
 ```
@@ -159,10 +176,11 @@ foreach ($d in Get-ChildItem -Directory outputs\tasks) { .venv\Scripts\harbor.ex
 In accordance with Innodata Hackathon documentation rules:
 - **LLM Model & SDK:** `gemini/gemini-3.5-flash-lite` via `litellm` (free-tier `GEMINI_API_KEY`; optional `GROQ_API_KEY`, `openai_compatible`, or local offline `ollama/qwen2.5-coder:3b` via [.env.example](.env.example)).
 - **Evaluation & Packaging:** `harbor==0.25.0` (`harbor lint`, `harbor run`), Docker Desktop `29.10.1` (`python:3.12-slim`), `pytest==9.2.0`.
-- **Core Python Stack:** Python `3.12.13`, `typer`, `pydantic`, `scikit-learn` (`TfidfVectorizer`), `tomli-w`, `uv`.
+- **Core Python & Web Stack:** Python `3.12.13`, `fastapi`, `uvicorn`, `typer`, `pydantic`, `scikit-learn` (`TfidfVectorizer`), `tomli-w`, `uv`.
 - **Security & Isolation Guardrails:**
   - [build_sanitized_env()](src/taskfactory/config.py) strips secret/API environment variables before running subprocesses, Click tests, or `harbor run`.
   - [security_gate.py](src/taskfactory/security_gate.py) rejects network imports/calls (`requests`, `urllib`, `socket`), `subprocess(..., shell=True)`, `eval`/`exec`, path traversals, and empty/trivial test assertions.
+  - [web_service.py](src/taskfactory/web_service.py) isolates live web verification/synthesis in temporary checkouts with sliding-window demo quota and BYOK secret redaction.
 
 ---
 
@@ -174,7 +192,7 @@ In accordance with Innodata Hackathon documentation rules:
 
 ```text
 ├── src/taskfactory/
-│   ├── cli.py                  # Typer CLI entrypoints (doctor -> run-pipeline)
+│   ├── cli.py                  # Typer CLI entrypoints (doctor -> run-pipeline -> serve)
 │   ├── config.py               # .env loader & build_sanitized_env() secret stripping
 │   ├── environment_check.py    # Python/Git/uv/Harbor/Docker/LLM diagnostics
 │   ├── repo_manager.py         # Git clone, release tag resolution & isolated worktrees
@@ -190,8 +208,11 @@ In accordance with Innodata Hackathon documentation rules:
 │   ├── harbor_schema.py        # Harbor 0.25.0 task.toml & directory layout schema validator
 │   ├── packager.py             # Generates Harbor 0.25.0 task directories & grade.py verifier
 │   ├── harbor_runner.py        # Subprocess runner for Docker `harbor run` nop/oracle trials
-│   └── pipeline.py             # End-to-end Stages 1–6 orchestrator with resumable caching
-├── tests/                      # 23 unit & offline integration tests (Stages 1–6)
+│   ├── pipeline.py             # End-to-end Stages 1–6 orchestrator with resumable caching
+│   ├── web_service.py          # Isolated web execution, zip packaging & rate-limited quota
+│   ├── web.py                  # FastAPI prototype server & REST API (/docs)
+│   └── static/index.html       # Self-contained evaluator web UI
+├── tests/                      # Unit & offline integration tests (Stages 1–7)
 ├── docs/                       # Technical explanation, validation proof & demo checklist
 ├── outputs/
 │   ├── tasks/                  # 5 validated, inspectable Harbor 0.25.0 sample task packages
@@ -199,7 +220,9 @@ In accordance with Innodata Hackathon documentation rules:
 │   ├── pipeline_execution_report.json
 │   ├── variation_quality_report.json
 │   └── variation_quality_report.md
+├── Dockerfile                  # Hugging Face Spaces Docker SDK container (UID 1000, port 7860)
+├── .dockerignore               # Excludes .env, .venv, local worktrees, and temp logs
 ├── .env.example                # Zero-secret environment configuration template
 ├── .gitignore                  # Excludes .env, .venv/, workspaces/, jobs/; keeps outputs/ inspectable
-└── pyproject.toml              # Package metadata & Harbor 0.25.* dependencies
+└── pyproject.toml              # Package metadata & Harbor 0.25.* + FastAPI dependencies
 ```

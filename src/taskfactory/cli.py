@@ -716,3 +716,31 @@ def run_pipeline(
     )
     if not report.passed_end_to_end:
         raise typer.Exit(code=1)
+
+
+@app.command("serve")
+def serve(
+    host: Annotated[
+        str,
+        typer.Option("--host", help="Bind address for the live web prototype server."),
+    ] = "0.0.0.0",
+    port: Annotated[
+        int | None,
+        typer.Option("--port", help="HTTP port (defaults to $PORT or 7860 for Hugging Face Spaces)."),
+    ] = None,
+    project_root: Annotated[
+        Path | None,
+        typer.Option("--project-root", help="Path to the taskfactory project root."),
+    ] = None,
+) -> None:
+    """Launch the interactive TaskFactory web prototype (inspect, verify, gate lab, synthesize)."""
+    import os
+    import uvicorn
+
+    from taskfactory.web import create_app
+
+    resolved_port = port if port is not None else int(os.environ.get("PORT", "7860"))
+    root = (project_root or Path.cwd()).resolve()
+    console.print(f"[green]Starting TaskFactory Web UI at http://{host}:{resolved_port}[/green]")
+    web_app = create_app(project_root=root)
+    uvicorn.run(web_app, host=host, port=resolved_port, log_level="info")

@@ -71,10 +71,11 @@ class LLMConfigurationError(RuntimeError):
 class LiteLLMProvider:
     """Zero-budget provider supporting Gemini free tier, Groq, OpenAI-compatible, or Ollama."""
 
-    def __init__(self, config: FactoryConfig):
+    def __init__(self, config: FactoryConfig, *, api_key: str | None = None):
         self.config = config
         self._provider = config.llm_provider.strip().lower()
         self._model = self._resolve_model_name()
+        self._api_key = api_key.strip() if api_key and api_key.strip() else None
 
     @property
     def model_name(self) -> str:
@@ -87,7 +88,7 @@ class LiteLLMProvider:
 
     def validate_credentials_present(self) -> None:
         """Fail early with beginner-friendly instructions if required env vars are missing."""
-        if self._provider == "ollama":
+        if self._provider == "ollama" or self._api_key:
             return
         if self._provider == "gemini" and not os.environ.get("GEMINI_API_KEY", "").strip():
             raise LLMConfigurationError(
@@ -122,6 +123,8 @@ class LiteLLMProvider:
             "temperature": temperature,
             "timeout": 120,
         }
+        if self._api_key:
+            kwargs["api_key"] = self._api_key
         if self._provider == "ollama":
             kwargs["api_base"] = self.config.ollama_host
         elif self._provider == "openai_compatible":
@@ -164,11 +167,11 @@ class LiteLLMProvider:
                     )
                 )
                 if not is_transient or retry_idx == 3:
-                    raise
+                    raise self._sanitize_exception(exc) from None
                 time.sleep(4 * (retry_idx + 1))
 
         if response is None and last_exc is not None:
-            raise last_exc
+            raise self._sanitize_exception(last_exc)
         duration = round(time.perf_counter() - started, 3)
 
         content = response.choices[0].message.content or ""
@@ -187,6 +190,19 @@ class LiteLLMProvider:
                 completion_tokens=completion_tokens,
             ),
         )
+
+    def _sanitize_exception(self, exc: Exception) -> RuntimeError:
+        """Strip any API key substrings from provider exceptions before surfacing."""
+        msg = str(exc)
+        for secret in (
+            self._api_key,
+            os.environ.get("GEMINI_API_KEY"),
+            os.environ.get("GROQ_API_KEY"),
+            os.environ.get("OPENAI_API_KEY"),
+        ):
+            if secret and secret.strip():
+                msg = msg.replace(secret.strip(), "[REDACTED]")
+        return RuntimeError(f"{type(exc).__name__}: {msg}")
 
 
 @dataclass
