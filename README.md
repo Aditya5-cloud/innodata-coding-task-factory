@@ -1,12 +1,3 @@
----
-title: TaskFactory — Innodata Track 1
-emoji: 🏭
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-short_description: Contract-first Coding Task Factory (Harbor 0.25.0)
----
 
 # TaskFactory — Automated Coding Benchmark Task Factory (`pallets/click`)
 
