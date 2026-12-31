@@ -100,5 +100,6 @@ Per the Innodata AI Hackathon guidelines requiring declaration of all models and
 ## 5. Core Assumptions & Known Scope Boundaries
 
 - **Targeted Regression Subset inside Container Grading:** Running all 2,356 Click tests in both `nop` and `oracle` for all 5 tasks (10 container runs) adds container test latency; `pass_to_pass.json` runs the contract's module-aligned Click regression files (38–80 tests per task), while baseline `init-repo` validates the full 2,356-test upstream Click suite. Users or judges can run full pytest inside any container if desired.
+
 - **Docker Network Access During Image Build:** `Dockerfile` clones `pallets/click` and installs `pytest==9.2.0` from PyPI at image build time (while `network_mode = "public"` in `task.toml`, generated tests and solution patches themselves make zero network calls).
 - **LLM Quotas & Determinism:** Results use `gemini/gemini-3.5-flash-lite`; transient free-tier rate limits or HTTP `503` errors trigger exponential-backoff retries or fallback inside [llm.py](../src/taskfactory/llm.py). Because synthesis caches clean verified artifacts in `workspaces/synthesized/` by default (`resume_cached=True`), partial multi-task runs resume cleanly; passing `--fresh` regenerates everything from scratch.
