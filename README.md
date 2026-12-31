@@ -216,3 +216,4 @@ In accordance with Innodata Hackathon documentation rules:
 ├── .gitignore                  # Excludes .env, .venv/, workspaces/, jobs/; keeps outputs/ inspectable
 └── pyproject.toml              # Package metadata & Harbor 0.25.* + FastAPI dependencies
 ```
+
